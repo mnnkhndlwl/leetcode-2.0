@@ -1,0 +1,149 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "Tell me about the history of binary search and why it was invented.",
+  "startedAt": "2026-12-23T17:50:24.565Z",
+  "durationMs": 6083,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Search Insert Position with Binary Search",
+    "description": "Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.\n\nImplement this functionality using an efficient binary search algorithm, not by simply iterating over the array.\n\n### Example\n\nA classic example of binary search can be found in this problem. Think about how binary search operates: it repeatedly divides the search interval in half. If the value of the search key is less than the item in the middle of the interval, narrow the interval to the lower half. Otherwise, narrow it to the upper half. Repeatedly check until the value is found or the interval is empty.\n\n### Constraints\n\n- The array will have at least 1 and at most 10^4 elements.\n- Each element in the array will be distinct.\n- Elements in the array will be sorted in non-decreasing order.",
+    "difficulty": "Easy",
+    "sampleTestCases": [
+      {
+        "input": "4\n1 3 5 6\n5\n",
+        "output": "2",
+        "explanation": "The target 5 is found at index 2."
+      },
+      {
+        "input": "4\n1 3 5 6\n2\n",
+        "output": "1",
+        "explanation": "The target 2 would be inserted at index 1."
+      },
+      {
+        "input": "4\n1 3 5 6\n7\n",
+        "output": "4",
+        "explanation": "The target 7 would be inserted at index 4, which is beyond the current last index."
+      },
+      {
+        "input": "4\n1 3 5 6\n0\n",
+        "output": "0",
+        "explanation": "The target 0 would be inserted at index 0."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "4\n1 3 5 6\n5\n",
+        "expectedOutput": "2"
+      },
+      {
+        "id": 2,
+        "input": "4\n1 3 5 6\n2\n",
+        "expectedOutput": "1"
+      },
+      {
+        "id": 3,
+        "input": "4\n1 3 5 6\n7\n",
+        "expectedOutput": "4"
+      },
+      {
+        "id": 4,
+        "input": "4\n1 3 5 6\n0\n",
+        "expectedOutput": "0"
+      },
+      {
+        "id": 5,
+        "input": "3\n1 2 4\n3\n",
+        "expectedOutput": "2"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var searchInsert = function(nums, target) {\n    // Write your code here\n};",
+      "python3": "class Solution:\n    def searchInsert(self, nums, target):\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _d = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = searchInsert(_nums, _target);\nconsole.log(_res);",
+      "python3": "import sys\n\ndef _main():\n    data = sys.stdin.read().strip().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:n+1]]\n    target = int(data[n+1])\n    res = Solution().searchInsert(nums, target)\n    print(res)\n\n_main()"
+    },
+    "referenceSolutions": {
+      "javascript": "var searchInsert = function(nums, target) {\n    let left = 0, right = nums.length - 1;\n    while (left <= right) {\n        const mid = Math.floor((left + right) / 2);\n        if (nums[mid] === target) return mid;\n        if (nums[mid] < target) left = mid + 1;\n        else right = mid - 1;\n    }\n    return left;\n};",
+      "python3": "class Solution:\n    def searchInsert(self, nums, target):\n        left, right = 0, len(nums) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if nums[mid] == target:\n                return mid\n            elif nums[mid] < target:\n                left = mid + 1\n            else:\n                right = mid - 1\n        return left"
+    },
+    "tagSlugs": [
+      "array",
+      "binary-search"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 90,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 91,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\nTell me about the history of binary search and why it was invented.\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 6083,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1176,
+          "completion_tokens": 970,
+          "total_tokens": 2146,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Search Insert Position with Binary Search\",\"description\":\"Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.\\n\\nImplement this functionality using an efficient binary search algorithm, not by simply iterating over the array.\\n\\n### Example\\n\\nA classic example of binary search can be found in this problem. Think about how binary search operates: it repeatedly divides the search interval in half. If the value of the search key is less than the item in the middle of the interval, narrow the interval to the lower half. Otherwise, narrow it to the upper half. Repeatedly check until the value is found or the interval is empty.\\n\\n### Constraints\\n\\n- The array will have at least 1 and at most 10^4 elements.\\n- Each element in the array will be distinct.\\n- Elements in the array will be sorted in non-decreasing order.\",\"difficulty\":\"Easy\",\"sampleTestCases\":[{\"input\":\"4\\n1 3 5 6\\n5\\n\",\"output\":\"2\",\"explanation\":\"The target 5 is found at index 2.\"},{\"input\":\"4\\n1 3 5 6\\n2\\n\",\"output\":\"1\",\"explanation\":\"The target 2 would be inserted at index 1.\"},{\"input\":\"4\\n1 3 5 6\\n7\\n\",\"output\":\"4\",\"explanation\":\"The target 7 would be inserted at index 4, which is beyond the current last index.\"},{\"input\":\"4\\n1 3 5 6\\n0\\n\",\"output\":\"0\",\"explanation\":\"The target 0 would be inserted at index 0.\"}],\"testCases\":[{\"id\":1,\"input\":\"4\\n1 3 5 6\\n5\\n\",\"expectedOutput\":\"2\",\"explanation\":null},{\"id\":2,\"input\":\"4\\n1 3 5 6\\n2\\n\",\"expectedOutput\":\"1\",\"explanation\":null},{\"id\":3,\"input\":\"4\\n1 3 5 6\\n7\\n\",\"expectedOutput\":\"4\",\"explanation\":null},{\"id\":4,\"input\":\"4\\n1 3 5 6\\n0\\n\",\"expectedOutput\":\"0\",\"explanation\":null},{\"id\":5,\"input\":\"3\\n1 2 4\\n3\\n\",\"expectedOutput\":\"2\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"var searchInsert = function(nums, target) {\\n    // Write your code here\\n};\",\"python3\":\"class Solution:\\n    def searchInsert(self, nums, target):\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _d = require('fs').readFileSync(0, 'utf8').trim().split(/\\\\s+/).filter(Boolean).map(Number);\\nconst _n = _d[0];\\nconst _nums = _d.slice(1, 1 + _n);\\nconst _target = _d[1 + _n];\\nconst _res = searchInsert(_nums, _target);\\nconsole.log(_res);\",\"python3\":\"import sys\\n\\ndef _main():\\n    data = sys.stdin.read().strip().split()\\n    n = int(data[0])\\n    nums = [int(x) for x in data[1:n+1]]\\n    target = int(data[n+1])\\n    res = Solution().searchInsert(nums, target)\\n    print(res)\\n\\n_main()\"},\"referenceSolutions\":{\"javascript\":\"var searchInsert = function(nums, target) {\\n    let left = 0, right = nums.length - 1;\\n    while (left <= right) {\\n        const mid = Math.floor((left + right) / 2);\\n        if (nums[mid] === target) return mid;\\n        if (nums[mid] < target) left = mid + 1;\\n        else right = mid - 1;\\n    }\\n    return left;\\n};\",\"python3\":\"class Solution:\\n    def searchInsert(self, nums, target):\\n        left, right = 0, len(nums) - 1\\n        while left <= right:\\n            mid = (left + right) // 2\\n            if nums[mid] == target:\\n                return mid\\n            elif nums[mid] < target:\\n                left = mid + 1\\n            else:\\n                right = mid - 1\\n        return left\"},\"tagSlugs\":[\"array\",\"binary-search\"]}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "I'm preparing for a Google interview. Create a hard-level problem about finding the shortest path in a weighted directed graph with up to 100000 vertices and 300000 edges. Target O((V+E) log V) complexity and include negative test cases.",
+  "startedAt": "2026-12-23T17:49:56.008Z",
+  "durationMs": 14568,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Shortest Path in Weighted Directed Graph",
+    "description": "You are given a weighted directed graph with `V` vertices (`0` to `V-1`) and `E` edges. Each edge `(u, v, w)` represents a directed edge from vertex `u` to vertex `v` with weight `w` which can be positive, zero, or negative, but there are no negative weight cycles. Your task is to find the shortest path from a given source vertex `S` to all other vertices in the graph using Dijkstra's or any suitable algorithm with a time complexity targeting O((V + E) log V).\n\nNote:\n1. If there is no path from the source to a vertex, return `Infinity` for that vertex.\n2. You may implement modifications to Dijkstra's algorithm to handle non-negative weights efficiently when possible.\n\n### Input\n- `V` (1 ≤ V ≤ 100000): Number of vertices.\n- `E` (0 ≤ E ≤ 300000): Number of edges.\n- A list of `E` edges where each edge consists of three integers `u`, `v`, and `w` (0 ≤ u, v < V and -1000 ≤ w ≤ 1000): denoting an edge from `u` to `v` with weight `w`.\n- `S` (0 ≤ S < V): the source vertex.\n\n### Output\n- An array of size `V` where the i-th element is the shortest distance from the source vertex `S` to vertex `i`. If a vertex is unreachable from the source, the distance should be `Infinity`.\n\n### Example\n\n#### Input\n```\n5 9\n0 1 10\n0 4 -1\n1 2 0\n1 3 2\n1 4 5\n2 3 1\n3 4 6\n4 1 3\n4 2 2\n0\n```\n\n#### Output\n```\n0 8 1 9 0\n```\n\n#### Explanation\nStarting from vertex `0`, the shortest paths to vertices are as follows:\n- Vertex `0`: Distance is `0`\n- Vertex `1`: Shortest path 0 → 4 → 1, Distance is `8`\n- Vertex `2`: Shortest path 0 → 4 → 2, Distance is `1`\n- Vertex `3`: Shortest path 0 → 4 → 2 → 3, Distance is `9`\n- Vertex `4`: Shortest path 0 → 4, Distance is `0`",
+    "difficulty": "Hard",
+    "sampleTestCases": [
+      {
+        "input": "5 7\n0 1 2\n0 2 4\n1 2 1\n1 3 7\n2 4 3\n3 4 1\n4 3 0\n0\n",
+        "output": "0 2 3 8 6\n",
+        "explanation": "From vertex `0`:\n- To `0`: 0\n- To `1`: 0 → 1, distance = 2\n- To `2`: 0 → 1 → 2, distance = 3\n- To `3`: 0 → 1 → 2 → 4 → 3, distance = 8\n- To `4`: 0 → 1 → 2 → 4, distance = 6\n"
+      },
+      {
+        "input": "3 3\n0 1 5\n1 2 -10\n0 2 3\n0\n",
+        "output": "0 5 -5\n",
+        "explanation": "From vertex `0`:\n- To `0`: 0\n- To `1`: 0 → 1, distance = 5\n- To `2`: 0 → 1 → 2, down to -5, despite `0 → 2` fallback\n"
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "7 10\n0 1 -1\n0 2 4\n1 2 3\n1 3 2\n1 4 2\n3 2 5\n3 1 1\n4 3 -3\n4 5 2\n5 6 9\n0\n",
+        "expectedOutput": "0 -1 2 -2 1 3 12"
+      },
+      {
+        "id": 2,
+        "input": "6 8\n0 1 10\n0 2 6\n0 3 5\n1 4 3\n2 1 4\n3 2 2\n2 4 -2\n4 5 2\n0\n",
+        "expectedOutput": "0 9 5 5 3 5"
+      },
+      {
+        "id": 3,
+        "input": "5 9\n0 1 2\n1 2 1\n1 3 7\n2 4 3\n3 4 1\n0 2 4\n4 3 0\n0 4 6\n4 1 3\n0\n",
+        "expectedOutput": "0 2 3 6 6"
+      },
+      {
+        "id": 4,
+        "input": "4 5\n0 1 1\n1 2 5\n2 3 2\n3 1 -4\n0 3 7\n0\n",
+        "expectedOutput": "0 1 6 8"
+      },
+      {
+        "id": 5,
+        "input": "10 0\n0\n",
+        "expectedOutput": "0 Infinity Infinity Infinity Infinity Infinity Infinity Infinity Infinity Infinity"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var shortestPath = function(V, edges, S) {\n    // Implement shortest path algorithm\n};",
+      "python3": "class Solution:\n    def shortestPath(self, V, edges, S):\n        # Implement shortest path algorithm\n        pass\n"
+    },
+    "driverCode": {
+      "javascript": "const _d = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).filter(Boolean).map(Number);\nconst _V = _d[0], _E = _d[1];\nlet _edges = [];\nfor (let i = 0; i < _E; i++) {\n    _edges.push(_d.slice(2 + i * 3, 5 + i * 3));\n}\nconst _S = _d[2 + 3 * _E];\nconst _res = shortestPath(_V, _edges, _S);\nconsole.log(_res.join(' '));",
+      "python3": "import sys\n\ndef _main():\n    data = sys.stdin.read().strip().split()\n    V, E = int(data[0]), int(data[1])\n    edges = []\n    index = 2\n    for _ in range(E):\n        u, v, w = int(data[index]), int(data[index+1]), int(data[index+2])\n        edges.append((u, v, w))\n        index += 3\n    S = int(data[index])\n    res = Solution().shortestPath(V, edges, S)\n    print(' '.join(map(str, res)))\n\n_main()"
+    },
+    "referenceSolutions": {
+      "javascript": "var shortestPath = function(V, edges, S) {\n    const adj = Array.from({ length: V }, () => []);\n    for (let [u, v, w] of edges) {\n        adj[u].push([v, w]);\n    }\n    const distances = Array(V).fill(Infinity);\n    distances[S] = 0;\n    const pq = new MinHeap();\n    pq.insert([0, S]);\n    while (!pq.isEmpty()) {\n        const [currDist, u] = pq.removeMin();\n        if (currDist > distances[u]) continue;\n        for (let [v, w] of adj[u]) {\n            if (distances[u] + w < distances[v]) {\n                distances[v] = distances[u] + w;\n                pq.insert([distances[v], v]);\n            }\n        }\n    }\n    return distances.map(d => d === Infinity ? 'Infinity' : d);\n};\n\nclass MinHeap {\n    constructor() {\n        this.heap = [];\n    }\n    insert(val) {\n        this.heap.push(val);\n        this._bubbleUp(this.heap.length - 1);\n    }\n    removeMin() {\n        const min = this.heap[0];\n        const end = this.heap.pop();\n        if (this.heap.length > 0) {\n            this.heap[0] = end;\n            this._sinkDown(0);\n        }\n        return min;\n    }\n    _bubbleUp(idx) {\n        const element = this.heap[idx];\n        while (idx > 0) {\n            const parentIdx = Math.floor((idx - 1) / 2);\n            const parent = this.heap[parentIdx];\n            if (element[0] >= parent[0]) break;\n            this.heap[idx] = parent;\n            this.heap[parentIdx] = element;\n            idx = parentIdx;\n        }\n    }\n    _sinkDown(idx) {\n        const length = this.heap.length;\n        const element = this.heap[idx];\n        while (true) {\n            const leftIdx = 2 * idx + 1;\n            const rightIdx = 2 * idx + 2;\n            let left, right;\n            let swap = null;\n            if (leftIdx < length) {\n                left = this.heap[leftIdx];\n                if (left[0] < element[0]) swap = leftIdx;\n            }\n            if (rightIdx < length) {\n                right = this.heap[rightIdx];\n                if ((swap === null && right[0] < element[0]) ||\n                    (swap !== null && right[0] < left[0])) {\n                    swap = rightIdx;\n                }\n            }\n            if (swap === null) break;\n            this.heap[idx] = this.heap[swap];\n            this.heap[swap] = element;\n            idx = swap;\n        }\n    }\n    isEmpty() {\n        return this.heap.length === 0;\n    }\n}\n",
+      "python3": "import heapq\n\nclass Solution:\n    def shortestPath(self, V, edges, S):\n        import sys\n        adj = [[] for _ in range(V)]\n        for u, v, w in edges:\n            adj[u].append((v, w))\n\n        distances = [float('inf')] * V\n        distances[S] = 0\n\n        min_heap = [(0, S)]\n        while min_heap:\n            curr_dist, u = heapq.heappop(min_heap)\n            if curr_dist > distances[u]:\n                continue\n\n            for v, w in adj[u]:\n                if distances[u] + w < distances[v]:\n                    distances[v] = distances[u] + w\n                    heapq.heappush(min_heap, (distances[v], v))\n\n        return [d if d != float('inf') else 'Infinity' for d in distances]\n"
+    },
+    "tagSlugs": [
+      "array",
+      "divide-and-conquer",
+      "dynamic-programming",
+      "greedy",
+      "sorting"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 526,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 527,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\nI'm preparing for a Google interview. Create a hard-level problem about finding the shortest path in a weighted directed graph with up to 100000 vertices and 300000 edges. Target O((V+E) log V) complexity and include negative test cases.\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 14568,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1214,
+          "completion_tokens": 2485,
+          "total_tokens": 3699,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Shortest Path in Weighted Directed Graph\",\"description\":\"You are given a weighted directed graph with `V` vertices (`0` to `V-1`) and `E` edges. Each edge `(u, v, w)` represents a directed edge from vertex `u` to vertex `v` with weight `w` which can be positive, zero, or negative, but there are no negative weight cycles. Your task is to find the shortest path from a given source vertex `S` to all other vertices in the graph using Dijkstra's or any suitable algorithm with a time complexity targeting O((V + E) log V).\\n\\nNote:\\n1. If there is no path from the source to a vertex, return `Infinity` for that vertex.\\n2. You may implement modifications to Dijkstra's algorithm to handle non-negative weights efficiently when possible.\\n\\n### Input\\n- `V` (1 ≤ V ≤ 100000): Number of vertices.\\n- `E` (0 ≤ E ≤ 300000): Number of edges.\\n- A list of `E` edges where each edge consists of three integers `u`, `v`, and `w` (0 ≤ u, v < V and -1000 ≤ w ≤ 1000): denoting an edge from `u` to `v` with weight `w`.\\n- `S` (0 ≤ S < V): the source vertex.\\n\\n### Output\\n- An array of size `V` where the i-th element is the shortest distance from the source vertex `S` to vertex `i`. If a vertex is unreachable from the source, the distance should be `Infinity`.\\n\\n### Example\\n\\n#### Input\\n```\\n5 9\\n0 1 10\\n0 4 -1\\n1 2 0\\n1 3 2\\n1 4 5\\n2 3 1\\n3 4 6\\n4 1 3\\n4 2 2\\n0\\n```\\n\\n#### Output\\n```\\n0 8 1 9 0\\n```\\n\\n#### Explanation\\nStarting from vertex `0`, the shortest paths to vertices are as follows:\\n- Vertex `0`: Distance is `0`\\n- Vertex `1`: Shortest path 0 → 4 → 1, Distance is `8`\\n- Vertex `2`: Shortest path 0 → 4 → 2, Distance is `1`\\n- Vertex `3`: Shortest path 0 → 4 → 2 → 3, Distance is `9`\\n- Vertex `4`: Shortest path 0 → 4, Distance is `0`\",\"difficulty\":\"Hard\",\"sampleTestCases\":[{\"input\":\"5 7\\n0 1 2\\n0 2 4\\n1 2 1\\n1 3 7\\n2 4 3\\n3 4 1\\n4 3 0\\n0\\n\",\"output\":\"0 2 3 8 6\\n\",\"explanation\":\"From vertex `0`:\\n- To `0`: 0\\n- To `1`: 0 → 1, distance = 2\\n- To `2`: 0 → 1 → 2, distance = 3\\n- To `3`: 0 → 1 → 2 → 4 → 3, distance = 8\\n- To `4`: 0 → 1 → 2 → 4, distance = 6\\n\"},{\"input\":\"3 3\\n0 1 5\\n1 2 -10\\n0 2 3\\n0\\n\",\"output\":\"0 5 -5\\n\",\"explanation\":\"From vertex `0`:\\n- To `0`: 0\\n- To `1`: 0 → 1, distance = 5\\n- To `2`: 0 → 1 → 2, down to -5, despite `0 → 2` fallback\\n\"}],\"testCases\":[{\"id\":1,\"input\":\"7 10\\n0 1 -1\\n0 2 4\\n1 2 3\\n1 3 2\\n1 4 2\\n3 2 5\\n3 1 1\\n4 3 -3\\n4 5 2\\n5 6 9\\n0\\n\",\"expectedOutput\":\"0 -1 2 -2 1 3 12\",\"explanation\":null},{\"id\":2,\"input\":\"6 8\\n0 1 10\\n0 2 6\\n0 3 5\\n1 4 3\\n2 1 4\\n3 2 2\\n2 4 -2\\n4 5 2\\n0\\n\",\"expectedOutput\":\"0 9 5 5 3 5\",\"explanation\":null},{\"id\":3,\"input\":\"5 9\\n0 1 2\\n1 2 1\\n1 3 7\\n2 4 3\\n3 4 1\\n0 2 4\\n4 3 0\\n0 4 6\\n4 1 3\\n0\\n\",\"expectedOutput\":\"0 2 3 6 6\",\"explanation\":null},{\"id\":4,\"input\":\"4 5\\n0 1 1\\n1 2 5\\n2 3 2\\n3 1 -4\\n0 3 7\\n0\\n\",\"expectedOutput\":\"0 1 6 8\",\"explanation\":null},{\"id\":5,\"input\":\"10 0\\n0\\n\",\"expectedOutput\":\"0 Infinity Infinity Infinity Infinity Infinity Infinity Infinity Infinity Infinity\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"var shortestPath = function(V, edges, S) {\\n    // Implement shortest path algorithm\\n};\",\"python3\":\"class Solution:\\n    def shortestPath(self, V, edges, S):\\n        # Implement shortest path algorithm\\n        pass\\n\"},\"driverCode\":{\"javascript\":\"const _d = require('fs').readFileSync(0, 'utf8').trim().split(/\\\\s+/).filter(Boolean).map(Number);\\nconst _V = _d[0], _E = _d[1];\\nlet _edges = [];\\nfor (let i = 0; i < _E; i++) {\\n    _edges.push(_d.slice(2 + i * 3, 5 + i * 3));\\n}\\nconst _S = _d[2 + 3 * _E];\\nconst _res = shortestPath(_V, _edges, _S);\\nconsole.log(_res.join(' '));\",\"python3\":\"import sys\\n\\ndef _main():\\n    data = sys.stdin.read().strip().split()\\n    V, E = int(data[0]), int(data[1])\\n    edges = []\\n    index = 2\\n    for _ in range(E):\\n        u, v, w = int(data[index]), int(data[index+1]), int(data[index+2])\\n        edges.append((u, v, w))\\n        index += 3\\n    S = int(data[index])\\n    res = Solution().shortestPath(V, edges, S)\\n    print(' '.join(map(str, res)))\\n\\n_main()\"},\"referenceSolutions\":{\"javascript\":\"var shortestPath = function(V, edges, S) {\\n    const adj = Array.from({ length: V }, () => []);\\n    for (let [u, v, w] of edges) {\\n        adj[u].push([v, w]);\\n    }\\n    const distances = Array(V).fill(Infinity);\\n    distances[S] = 0;\\n    const pq = new MinHeap();\\n    pq.insert([0, S]);\\n    while (!pq.isEmpty()) {\\n        const [currDist, u] = pq.removeMin();\\n        if (currDist > distances[u]) continue;\\n        for (let [v, w] of adj[u]) {\\n            if (distances[u] + w < distances[v]) {\\n                distances[v] = distances[u] + w;\\n                pq.insert([distances[v], v]);\\n            }\\n        }\\n    }\\n    return distances.map(d => d === Infinity ? 'Infinity' : d);\\n};\\n\\nclass MinHeap {\\n    constructor() {\\n        this.heap = [];\\n    }\\n    insert(val) {\\n        this.heap.push(val);\\n        this._bubbleUp(this.heap.length - 1);\\n    }\\n    removeMin() {\\n        const min = this.heap[0];\\n        const end = this.heap.pop();\\n        if (this.heap.length > 0) {\\n            this.heap[0] = end;\\n            this._sinkDown(0);\\n        }\\n        return min;\\n    }\\n    _bubbleUp(idx) {\\n        const element = this.heap[idx];\\n        while (idx > 0) {\\n            const parentIdx = Math.floor((idx - 1) / 2);\\n            const parent = this.heap[parentIdx];\\n            if (element[0] >= parent[0]) break;\\n            this.heap[idx] = parent;\\n            this.heap[parentIdx] = element;\\n            idx = parentIdx;\\n        }\\n    }\\n    _sinkDown(idx) {\\n        const length = this.heap.length;\\n        const element = this.heap[idx];\\n        while (true) {\\n            const leftIdx = 2 * idx + 1;\\n            const rightIdx = 2 * idx + 2;\\n            let left, right;\\n            let swap = null;\\n            if (leftIdx < length) {\\n                left = this.heap[leftIdx];\\n                if (left[0] < element[0]) swap = leftIdx;\\n            }\\n            if (rightIdx < length) {\\n                right = this.heap[rightIdx];\\n                if ((swap === null && right[0] < element[0]) ||\\n                    (swap !== null && right[0] < left[0])) {\\n                    swap = rightIdx;\\n                }\\n            }\\n            if (swap === null) break;\\n            this.heap[idx] = this.heap[swap];\\n            this.heap[swap] = element;\\n            idx = swap;\\n        }\\n    }\\n    isEmpty() {\\n        return this.heap.length === 0;\\n    }\\n}\\n\",\"python3\":\"import heapq\\n\\nclass Solution:\\n    def shortestPath(self, V, edges, S):\\n        import sys\\n        adj = [[] for _ in range(V)]\\n        for u, v, w in edges:\\n            adj[u].append((v, w))\\n\\n        distances = [float('inf')] * V\\n        distances[S] = 0\\n\\n        min_heap = [(0, S)]\\n        while min_heap:\\n            curr_dist, u = heapq.heappop(min_heap)\\n            if curr_dist > distances[u]:\\n                continue\\n\\n            for v, w in adj[u]:\\n                if distances[u] + w < distances[v]:\\n                    distances[v] = distances[u] + w\\n                    heapq.heappush(min_heap, (distances[v], v))\\n\\n        return [d if d != float('inf') else 'Infinity' for d in distances]\\n\"},\"tagSlugs\":[\"array\",\"divide-and-conquer\",\"dynamic-programming\",\"greedy\",\"sorting\"]}"
+      }
+    }
+  ]
+}

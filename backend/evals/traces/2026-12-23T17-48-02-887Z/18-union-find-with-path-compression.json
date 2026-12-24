@@ -1,0 +1,141 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "union find with path compression",
+  "startedAt": "2026-12-23T17:50:40.615Z",
+  "durationMs": 8840,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Number of Connected Components in an Undirected Graph",
+    "description": "Given an undirected graph with `n` nodes labeled from `0` to `n-1` and a list of undirected edges, write a function to find the number of connected components in the graph.\n\nYou can assume that no duplicate edges will appear in edges. Each edge is an undirected edge, and connects two nodes.\n\n### Example:\n\n#### Example 1:\n\n```\nInput: n = 5, edges = [[0, 1], [1, 2], [3, 4]]\nOutput: 2\nExplanation: There are two connected components: [0, 1, 2] and [3, 4].\n```\n\n#### Example 2:\n\n```\nInput: n = 4, edges = [[0, 1], [2, 3], [1, 2]]\nOutput: 1\nExplanation: All nodes are connected, thus there is a single connected component.\n```\n\n### Constraints:\n- `1 <= n <= 10^4`\n- `0 <= edges.length <= n * (n - 1) / 2`\n- `edges[i].length == 2`\n- `0 <= edges[i][j] < n`",
+    "difficulty": "Medium",
+    "sampleTestCases": [
+      {
+        "input": "5\n3\n0 1\n1 2\n3 4\n",
+        "output": "2",
+        "explanation": "The graph has two connected components. One consists of nodes 0, 1, and 2 connected together, and the other consists of nodes 3 and 4."
+      },
+      {
+        "input": "4\n3\n0 1\n2 3\n1 2\n",
+        "output": "1",
+        "explanation": "All nodes are part of a single connected component."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "6\n3\n0 1\n2 3\n4 5\n",
+        "expectedOutput": "3"
+      },
+      {
+        "id": 2,
+        "input": "7\n5\n0 1\n1 2\n2 3\n4 5\n5 6\n",
+        "expectedOutput": "2"
+      },
+      {
+        "id": 3,
+        "input": "8\n2\n0 1\n2 3\n",
+        "expectedOutput": "6"
+      },
+      {
+        "id": 4,
+        "input": "10\n9\n0 1\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n",
+        "expectedOutput": "1"
+      },
+      {
+        "id": 5,
+        "input": "10\n7\n0 1\n1 2\n3 4\n4 5\n5 6\n7 8\n8 9\n",
+        "expectedOutput": "3"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var countComponents = function(n, edges) {\n    // Write your code here\n};",
+      "python3": "class Solution:\n    def countComponents(self, n, edges):\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _d = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst _n = parseInt(_d[0]);\nconst _e = parseInt(_d[1]);\nconst _edges = _d.slice(2, 2 + _e).map(line => line.split(' ').map(Number));\nconst _res = countComponents(_n, _edges);\nconsole.log(_res);",
+      "python3": "import sys\n\n\ndef _main():\n    input = sys.stdin.read\n    data = input().split('\\n')\n    n = int(data[0])\n    e = int(data[1])\n    edges = [list(map(int, data[i].split())) for i in range(2, 2 + e)]\n    res = Solution().countComponents(n, edges)\n    print(res)\n\n\n_main()\n"
+    },
+    "referenceSolutions": {
+      "javascript": "var countComponents = function(n, edges) {\n    const parent = Array.from({length: n}, (_, i) => i);\n    const rank = Array(n).fill(1);\n\n    function find(x) {\n        if (parent[x] !== x) {\n            parent[x] = find(parent[x]);  // Path compression\n        }\n        return parent[x];\n    }\n\n    function union(x, y) {\n        const rootX = find(x);\n        const rootY = find(y);\n        if (rootX !== rootY) {\n            // Union by rank\n            if (rank[rootX] > rank[rootY]) {\n                parent[rootY] = rootX;\n            } else if (rank[rootX] < rank[rootY]) {\n                parent[rootX] = rootY;\n            } else {\n                parent[rootY] = rootX;\n                rank[rootX] += 1;\n            }\n            return true;\n        }\n        return false;\n    }\n\n    let components = n;\n    for (const [u, v] of edges) {\n        if (union(u, v)) {\n            components--;\n        }\n    }\n\n    return components;\n};",
+      "python3": "class Solution:\n    def countComponents(self, n, edges):\n        parent = list(range(n))\n        rank = [1] * n\n\n        def find(x):\n            if parent[x] != x:\n                parent[x] = find(parent[x])  # Path compression\n            return parent[x]\n\n        def union(x, y):\n            rootX = find(x)\n            rootY = find(y)\n            if rootX != rootY:\n                # Union by rank\n                if rank[rootX] > rank[rootY]:\n                    parent[rootY] = rootX\n                elif rank[rootX] < rank[rootY]:\n                    parent[rootX] = rootY\n                else:\n                    parent[rootY] = rootX\n                    rank[rootX] += 1\n                return True\n            return False\n\n        components = n\n        for u, v in edges:\n            if union(u, v):\n                components -= 1\n\n        return components\n"
+    },
+    "tagSlugs": [
+      "array",
+      "greedy",
+      "dynamic-programming",
+      "divide-and-conquer"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 91,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 93,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\nunion find with path compression\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 8840,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1168,
+          "completion_tokens": 1402,
+          "total_tokens": 2570,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Number of Connected Components in an Undirected Graph\",\"description\":\"Given an undirected graph with `n` nodes labeled from `0` to `n-1` and a list of undirected edges, write a function to find the number of connected components in the graph.\\n\\nYou can assume that no duplicate edges will appear in edges. Each edge is an undirected edge, and connects two nodes.\\n\\n### Example:\\n\\n#### Example 1:\\n\\n```\\nInput: n = 5, edges = [[0, 1], [1, 2], [3, 4]]\\nOutput: 2\\nExplanation: There are two connected components: [0, 1, 2] and [3, 4].\\n```\\n\\n#### Example 2:\\n\\n```\\nInput: n = 4, edges = [[0, 1], [2, 3], [1, 2]]\\nOutput: 1\\nExplanation: All nodes are connected, thus there is a single connected component.\\n```\\n\\n### Constraints:\\n- `1 <= n <= 10^4`\\n- `0 <= edges.length <= n * (n - 1) / 2`\\n- `edges[i].length == 2`\\n- `0 <= edges[i][j] < n`\",\"difficulty\":\"Medium\",\"sampleTestCases\":[{\"input\":\"5\\n3\\n0 1\\n1 2\\n3 4\\n\",\"output\":\"2\",\"explanation\":\"The graph has two connected components. One consists of nodes 0, 1, and 2 connected together, and the other consists of nodes 3 and 4.\"},{\"input\":\"4\\n3\\n0 1\\n2 3\\n1 2\\n\",\"output\":\"1\",\"explanation\":\"All nodes are part of a single connected component.\"}],\"testCases\":[{\"id\":1,\"input\":\"6\\n3\\n0 1\\n2 3\\n4 5\\n\",\"expectedOutput\":\"3\",\"explanation\":null},{\"id\":2,\"input\":\"7\\n5\\n0 1\\n1 2\\n2 3\\n4 5\\n5 6\\n\",\"expectedOutput\":\"2\",\"explanation\":null},{\"id\":3,\"input\":\"8\\n2\\n0 1\\n2 3\\n\",\"expectedOutput\":\"6\",\"explanation\":null},{\"id\":4,\"input\":\"10\\n9\\n0 1\\n1 2\\n2 3\\n3 4\\n4 5\\n5 6\\n6 7\\n7 8\\n8 9\\n\",\"expectedOutput\":\"1\",\"explanation\":null},{\"id\":5,\"input\":\"10\\n7\\n0 1\\n1 2\\n3 4\\n4 5\\n5 6\\n7 8\\n8 9\\n\",\"expectedOutput\":\"3\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"var countComponents = function(n, edges) {\\n    // Write your code here\\n};\",\"python3\":\"class Solution:\\n    def countComponents(self, n, edges):\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _d = require('fs').readFileSync(0, 'utf8').trim().split('\\\\n');\\nconst _n = parseInt(_d[0]);\\nconst _e = parseInt(_d[1]);\\nconst _edges = _d.slice(2, 2 + _e).map(line => line.split(' ').map(Number));\\nconst _res = countComponents(_n, _edges);\\nconsole.log(_res);\",\"python3\":\"import sys\\n\\n\\ndef _main():\\n    input = sys.stdin.read\\n    data = input().split('\\\\n')\\n    n = int(data[0])\\n    e = int(data[1])\\n    edges = [list(map(int, data[i].split())) for i in range(2, 2 + e)]\\n    res = Solution().countComponents(n, edges)\\n    print(res)\\n\\n\\n_main()\\n\"},\"referenceSolutions\":{\"javascript\":\"var countComponents = function(n, edges) {\\n    const parent = Array.from({length: n}, (_, i) => i);\\n    const rank = Array(n).fill(1);\\n\\n    function find(x) {\\n        if (parent[x] !== x) {\\n            parent[x] = find(parent[x]);  // Path compression\\n        }\\n        return parent[x];\\n    }\\n\\n    function union(x, y) {\\n        const rootX = find(x);\\n        const rootY = find(y);\\n        if (rootX !== rootY) {\\n            // Union by rank\\n            if (rank[rootX] > rank[rootY]) {\\n                parent[rootY] = rootX;\\n            } else if (rank[rootX] < rank[rootY]) {\\n                parent[rootX] = rootY;\\n            } else {\\n                parent[rootY] = rootX;\\n                rank[rootX] += 1;\\n            }\\n            return true;\\n        }\\n        return false;\\n    }\\n\\n    let components = n;\\n    for (const [u, v] of edges) {\\n        if (union(u, v)) {\\n            components--;\\n        }\\n    }\\n\\n    return components;\\n};\",\"python3\":\"class Solution:\\n    def countComponents(self, n, edges):\\n        parent = list(range(n))\\n        rank = [1] * n\\n\\n        def find(x):\\n            if parent[x] != x:\\n                parent[x] = find(parent[x])  # Path compression\\n            return parent[x]\\n\\n        def union(x, y):\\n            rootX = find(x)\\n            rootY = find(y)\\n            if rootX != rootY:\\n                # Union by rank\\n                if rank[rootX] > rank[rootY]:\\n                    parent[rootY] = rootX\\n                elif rank[rootX] < rank[rootY]:\\n                    parent[rootX] = rootY\\n                else:\\n                    parent[rootY] = rootX\\n                    rank[rootX] += 1\\n                return True\\n            return False\\n\\n        components = n\\n        for u, v in edges:\\n            if union(u, v):\\n                components -= 1\\n\\n        return components\\n\"},\"tagSlugs\":[\"array\",\"greedy\",\"dynamic-programming\",\"divide-and-conquer\"]}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "something weird with heaps",
+  "startedAt": "2026-12-23T17:49:26.371Z",
+  "durationMs": 5864,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Frequency Rearrange",
+    "description": "Given a string, rearrange it such that two adjacent characters are not the same. If such a rearrangement is not possible, return an empty string.\n\n**Example:**\n\nConsider the string \"aaabbc\". One possible arrangement is \"abcaba\".\n\n**Constraints:**\n\n- The input string will consist of lowercase letters only.\n- The length of the string will not exceed 10^4.",
+    "difficulty": "Hard",
+    "sampleTestCases": [
+      {
+        "input": "aaabbc\n",
+        "output": "abcaba\n",
+        "explanation": "Rearranging shows that we can avoid adjacent repeating characters. The output may vary as several correct answers exist."
+      },
+      {
+        "input": "aaab\n",
+        "output": "\n",
+        "explanation": "It is impossible to rearrange the string to avoid adjacent repeating characters."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "aaabbc\n",
+        "expectedOutput": "abcaba"
+      },
+      {
+        "id": 2,
+        "input": "aa\n",
+        "expectedOutput": ""
+      },
+      {
+        "id": 3,
+        "input": "a\n",
+        "expectedOutput": "a"
+      },
+      {
+        "id": 4,
+        "input": "aaabc\n",
+        "expectedOutput": "abaca"
+      },
+      {
+        "id": 5,
+        "input": "aabbcc\n",
+        "expectedOutput": "abcabc"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var rearrangeString = function(s) {\n    // Write your code here\n};",
+      "python3": "class Solution:\n    def rearrangeString(self, s: str) -> str:\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _d = require('fs').readFileSync(0, 'utf8').trim();\nconst _res = rearrangeString(_d);\nconsole.log(_res);",
+      "python3": "import sys\n\ndef _main():\n    data = sys.stdin.read().strip()\n    res = Solution().rearrangeString(data)\n    print(res)\n\n_main()"
+    },
+    "referenceSolutions": {
+      "javascript": "var rearrangeString = function(s) {\n    const freq = new Map();\n    for (const char of s) {\n        freq.set(char, (freq.get(char) || 0) + 1);\n    }\n    const maxHeap = [...freq.entries()].sort((a, b) => b[1] - a[1]);\n    const result = [];\n    while (maxHeap.length > 0 && maxHeap[0][1] > Math.ceil(s.length / 2)) {\n        return \"\";\n    }\n    while (maxHeap.length > 0) {\n        const [char1, count1] = maxHeap.shift();\n        result.push(char1);\n        if (maxHeap.length === 0) break;\n        const [char2, count2] = maxHeap.shift();\n        result.push(char2);\n        if (count1 - 1 > 0) maxHeap.push([char1, count1 - 1]);\n        if (count2 - 1 > 0) maxHeap.push([char2, count2 - 1]);\n        maxHeap.sort((a, b) => b[1] - a[1]);\n    }\n    return result.join('');\n};",
+      "python3": "import heapq\nfrom collections import Counter\n\nclass Solution:\n    def rearrangeString(self, s: str) -> str:\n        if not s:\n            return \"\"\n        count = Counter(s)\n        maxHeap = [(-cnt, char) for char, cnt in count.items()]\n        heapq.heapify(maxHeap)\n        prev_count, prev_char = 0, ''\n        result = []\n        while maxHeap:\n            count, char = heapq.heappop(maxHeap)\n            result.append(char)\n            if prev_count < 0:\n                heapq.heappush(maxHeap, (prev_count, prev_char))\n            prev_count, prev_char = count + 1, char\n        if len(result) != len(s):\n            return \"\"\n        return ''.join(result)"
+    },
+    "tagSlugs": [
+      "string",
+      "greedy"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 534,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 536,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\nsomething weird with heaps\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 5864,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1167,
+          "completion_tokens": 915,
+          "total_tokens": 2082,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Frequency Rearrange\",\"description\":\"Given a string, rearrange it such that two adjacent characters are not the same. If such a rearrangement is not possible, return an empty string.\\n\\n**Example:**\\n\\nConsider the string \\\"aaabbc\\\". One possible arrangement is \\\"abcaba\\\".\\n\\n**Constraints:**\\n\\n- The input string will consist of lowercase letters only.\\n- The length of the string will not exceed 10^4.\",\"difficulty\":\"Hard\",\"sampleTestCases\":[{\"input\":\"aaabbc\\n\",\"output\":\"abcaba\\n\",\"explanation\":\"Rearranging shows that we can avoid adjacent repeating characters. The output may vary as several correct answers exist.\"},{\"input\":\"aaab\\n\",\"output\":\"\\n\",\"explanation\":\"It is impossible to rearrange the string to avoid adjacent repeating characters.\"}],\"testCases\":[{\"id\":1,\"input\":\"aaabbc\\n\",\"expectedOutput\":\"abcaba\",\"explanation\":null},{\"id\":2,\"input\":\"aa\\n\",\"expectedOutput\":\"\",\"explanation\":null},{\"id\":3,\"input\":\"a\\n\",\"expectedOutput\":\"a\",\"explanation\":null},{\"id\":4,\"input\":\"aaabc\\n\",\"expectedOutput\":\"abaca\",\"explanation\":null},{\"id\":5,\"input\":\"aabbcc\\n\",\"expectedOutput\":\"abcabc\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"var rearrangeString = function(s) {\\n    // Write your code here\\n};\",\"python3\":\"class Solution:\\n    def rearrangeString(self, s: str) -> str:\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _d = require('fs').readFileSync(0, 'utf8').trim();\\nconst _res = rearrangeString(_d);\\nconsole.log(_res);\",\"python3\":\"import sys\\n\\ndef _main():\\n    data = sys.stdin.read().strip()\\n    res = Solution().rearrangeString(data)\\n    print(res)\\n\\n_main()\"},\"referenceSolutions\":{\"javascript\":\"var rearrangeString = function(s) {\\n    const freq = new Map();\\n    for (const char of s) {\\n        freq.set(char, (freq.get(char) || 0) + 1);\\n    }\\n    const maxHeap = [...freq.entries()].sort((a, b) => b[1] - a[1]);\\n    const result = [];\\n    while (maxHeap.length > 0 && maxHeap[0][1] > Math.ceil(s.length / 2)) {\\n        return \\\"\\\";\\n    }\\n    while (maxHeap.length > 0) {\\n        const [char1, count1] = maxHeap.shift();\\n        result.push(char1);\\n        if (maxHeap.length === 0) break;\\n        const [char2, count2] = maxHeap.shift();\\n        result.push(char2);\\n        if (count1 - 1 > 0) maxHeap.push([char1, count1 - 1]);\\n        if (count2 - 1 > 0) maxHeap.push([char2, count2 - 1]);\\n        maxHeap.sort((a, b) => b[1] - a[1]);\\n    }\\n    return result.join('');\\n};\",\"python3\":\"import heapq\\nfrom collections import Counter\\n\\nclass Solution:\\n    def rearrangeString(self, s: str) -> str:\\n        if not s:\\n            return \\\"\\\"\\n        count = Counter(s)\\n        maxHeap = [(-cnt, char) for char, cnt in count.items()]\\n        heapq.heapify(maxHeap)\\n        prev_count, prev_char = 0, ''\\n        result = []\\n        while maxHeap:\\n            count, char = heapq.heappop(maxHeap)\\n            result.append(char)\\n            if prev_count < 0:\\n                heapq.heappush(maxHeap, (prev_count, prev_char))\\n            prev_count, prev_char = count + 1, char\\n        if len(result) != len(s):\\n            return \\\"\\\"\\n        return ''.join(result)\"}, \"tagSlugs\":[\"string\",\"greedy\"]}"
+      }
+    }
+  ]
+}

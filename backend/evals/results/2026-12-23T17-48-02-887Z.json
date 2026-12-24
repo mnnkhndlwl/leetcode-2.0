@@ -1,0 +1,131 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "results": [
+    {
+      "file": "01-two-pointers.json",
+      "title": "Longest Substring with At Most Two Distinct Characters",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 4 (4/5 passed)"
+    },
+    {
+      "file": "02-binary-search-on-answer.json",
+      "title": "Find Smallest Good Base",
+      "status": "fail",
+      "detail": "RUNTIME_ERROR: failed cases 1, 2, 3, 4, 5 (0/5 passed)"
+    },
+    {
+      "file": "03-sliding-window-maximum.json",
+      "title": "Sliding Window Maximum",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 5 (4/5 passed)"
+    },
+    {
+      "file": "04-find-the-longest-palindromic-substring.json",
+      "title": "Longest Palindromic Substring",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 4, 5 (3/5 passed)"
+    },
+    {
+      "file": "05-something-with-trees.json",
+      "title": "Binary Tree Maximum Path Sum",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "file": "06-segment-tree-with-lazy-propagation.json",
+      "title": "Range Update and Sum Query with Lazy Propagation",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 1, 2, 3, 4, 5 (0/5 passed)"
+    },
+    {
+      "file": "07-dynamic-programming-on-subsequences.json",
+      "title": "Longest Arithmetic Subsequence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "file": "08-minimum-spanning-tree.json",
+      "title": "Minimum Spanning Tree Weight",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 1, 2, 3, 4 (1/5 passed)"
+    },
+    {
+      "file": "09-trie-based-word-search.json",
+      "title": "Trie-based Word Search",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 2, 4, 5 (2/5 passed)"
+    },
+    {
+      "file": "10-something-weird-with-heaps.json",
+      "title": "Frequency Rearrange",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 1 (4/5 passed)"
+    },
+    {
+      "file": "11-design-an-lru-cache.json",
+      "title": "Design LRU Cache",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 2, 3 (3/5 passed)"
+    },
+    {
+      "file": "12-implement-a-thread-safe-rate-limiter.json",
+      "title": "Implement a Simple Rate Limiter",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 1, 2, 3, 4, 5 (0/5 passed)"
+    },
+    {
+      "file": "13-i-m-preparing-for-a-google-interview-create-a-hard.json",
+      "title": "Shortest Path in Weighted Directed Graph",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 2, 4 (3/5 passed)"
+    },
+    {
+      "file": "14-create-a-sorting-problem-where-the-output-must-be-.json",
+      "title": "Dual Sorted Arrays",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "file": "15-bro-need-a-prob-on-arrys-whr-we-find-max-subarry-s.json",
+      "title": "Maximum Subarray Sum (Efficient Space)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "file": "16-tell-me-about-the-history-of-binary-search-and-why.json",
+      "title": "Search Insert Position with Binary Search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "file": "17-given-a-directed-acyclic-graph-return-any-valid-to.json",
+      "title": "Topological Sort of a Directed Acyclic Graph",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 4 (4/5 passed)"
+    },
+    {
+      "file": "18-union-find-with-path-compression.json",
+      "title": "Number of Connected Components in an Undirected Graph",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "file": "19-detect-cycles-in-a-directed-graph.json",
+      "title": "Cycle Detection in a Directed Graph",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "file": "20-maximum-flow-in-a-network.json",
+      "title": "Maximum Flow in a Network",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 2, 3, 4, 5 (1/5 passed)"
+    },
+    {
+      "file": "21-find-the-shortest-path-when-edges-have-negative-we.json",
+      "title": "Find the Shortest Path with Negative Weights using Bellman-Ford",
+      "status": "fail",
+      "detail": "WRONG_ANSWER: failed cases 2, 3, 5 (2/5 passed)"
+    }
+  ]
+}

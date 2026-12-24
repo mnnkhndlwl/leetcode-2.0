@@ -207,7 +207,10 @@ async function connectMcp() {
  * Structured-output draft only (Node A). No MCP install.
  *
  * @param {string} topic
- * @param {{ revisionFeedback?: string | null }} [opts]
+ * @param {{
+ *   revisionFeedback?: string | null,
+ *   onStep?: (name: string, data: object) => void,
+ * }} [opts] onStep observes each step (used by evals/collect-traces.js)
  * @returns {Promise<object>} sanitized create_problem-shaped draft
  */
 export async function generateProblemDraft(topic, opts = {}) {
@@ -224,6 +227,10 @@ export async function generateProblemDraft(topic, opts = {}) {
     loadTagVocabulary(),
     loadDriverCodeExemplar(),
   ]);
+  opts.onStep?.("context_loaded", {
+    tagSlugs: tagRows.map((t) => t.slug),
+    exemplarSlug: exemplar.slug,
+  });
   const problemSchema = buildProblemDraftSchema(tagRows.map((t) => t.slug));
   const openai = new OpenAI();
 
@@ -236,16 +243,26 @@ export async function generateProblemDraft(topic, opts = {}) {
     );
   }
 
+  const messages = [
+    { role: "system", content: buildSystemPrompt(tagRows, exemplar) },
+    { role: "user", content: userParts.join("\n") },
+  ];
+  opts.onStep?.("llm_request", { model: MODEL, messages });
+
   const completion = await openai.chat.completions.parse({
     model: MODEL,
-    messages: [
-      { role: "system", content: buildSystemPrompt(tagRows, exemplar) },
-      { role: "user", content: userParts.join("\n") },
-    ],
+    messages,
     response_format: zodResponseFormat(problemSchema, "problem_draft"),
   });
 
   const message = completion.choices[0].message;
+  opts.onStep?.("llm_response", {
+    model: completion.model,
+    finishReason: completion.choices[0].finish_reason,
+    usage: completion.usage,
+    refusal: message.refusal ?? null,
+    rawContent: message.content,
+  });
   if (message.refusal) {
     throw new Error(`Architect refused: ${message.refusal}`);
   }

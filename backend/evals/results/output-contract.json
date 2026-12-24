@@ -1,0 +1,18 @@
+{
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "21bebf9e830c",
+  "verdicts": [
+    {
+      "file": "traces/2026-12-23T17-48-02-887Z/14-create-a-sorting-problem-where-the-output-must-be-.json",
+      "label": "FAIL",
+      "result": "FAIL",
+      "reason": "The driver expects an object with keys 'asc' and 'desc', but the solver-visible parts only mention returning two separate arrays, not an object with these specific keys."
+    },
+    {
+      "file": "output-contract/synthetic/14-repaired.json",
+      "label": "PASS",
+      "result": "PASS",
+      "reason": "The driver expects an object with two keys: 'asc' and 'desc', where 'asc' contains the array sorted in ascending order and 'desc' contains the array sorted in descending order. This is clearly stated in the solver-visible description under 'Return value'."
+    }
+  ]
+}

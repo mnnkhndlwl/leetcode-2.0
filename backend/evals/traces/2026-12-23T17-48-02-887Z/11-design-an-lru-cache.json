@@ -1,0 +1,140 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "design an LRU cache",
+  "startedAt": "2026-12-23T17:49:32.236Z",
+  "durationMs": 10417,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Design LRU Cache",
+    "description": "You need to design a data structure for a Least Recently Used (LRU) cache. It should support the following operations: `get(key)` and `put(key, value)`. \n\n- `get(key)`: Retrieve the value of the key if the key exists in the cache, otherwise return `-1`.\n- `put(key, value)`: Update the value of the key if the key exists. Otherwise, add the key-value pair to the cache. If the number of keys exceeds the capacity from this operation, evict the least recently used key.\n\nThe cache should operate in `O(1)` time complexity for both `get` and `put` operations.",
+    "difficulty": "Medium",
+    "sampleTestCases": [
+      {
+        "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4\n",
+        "output": "1\n-1\n-1\n3\n4\n",
+        "explanation": "After initializing the cache with a capacity of 2:\n- `put(1, 1)` stores key=1 value=1.\n- `put(2, 2)` stores key=2 value=2.\n- `get(1)` returns 1 and marks key=1 as recently used.\n- `put(3, 3)` evicts key=2 as it is the least recently used and adds key=3 value=3.\n- `get(2)` returns -1 since key=2 was evicted.\n- `put(4, 4)` evicts key=1 and adds key=4 value=4.\n- `get(1)` returns -1 since key=1 was evicted.\n- `get(3)` returns 3.\n- `get(4)` returns 4."
+      },
+      {
+        "input": "1\nput 2 1\nput 2 2\nget 2\n",
+        "output": "2\n",
+        "explanation": "Initially, set capacity=1:\n- `put(2, 1)` stores key=2 value=1.\n- `put(2, 2)` updates existing key=2 with value=2 to ensure it's the most recently used.\n- `get(2)` returns 2."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "3\nput 1 1\nput 2 2\nput 3 3\nput 4 4\nget 4\nget 3\nget 2\nget 1\nput 5 5\nget 1\nget 2\nget 3\nget 4\nget 5\n",
+        "expectedOutput": "4\n3\n2\n-1\n-1\n2\n3\n-1\n5\n"
+      },
+      {
+        "id": 2,
+        "input": "0\nput 1 1\nget 1\n",
+        "expectedOutput": "-1\n"
+      },
+      {
+        "id": 3,
+        "input": "2\nput 3 1\nput 2 2\nput 1 1\nput 5 5\nput 4 4\nget 1\nget 2\nget 3\nget 4\nget 5\n",
+        "expectedOutput": "-1\n2\n-1\n4\n5\n"
+      },
+      {
+        "id": 4,
+        "input": "1\nput 2 1\nget 2\nput 3 2\nget 2\nget 3\n",
+        "expectedOutput": "1\n-1\n2\n"
+      },
+      {
+        "id": 5,
+        "input": "2\nput 2 1\nget 2\nput 3 2\nget 2\nput 4 1\nget 3\nget 4\n",
+        "expectedOutput": "1\n1\n-1\n1\n"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "class LRUCache {\n    constructor(capacity) {\n        // Implement the constructor\n    }\n\n    get(key) {\n        // Implement get method\n    }\n\n    put(key, value) {\n        // Implement put method\n    }\n}\n",
+      "python3": "class LRUCache:\n\n    def __init__(self, capacity: int):\n        # Implement the constructor\n        pass\n\n    def get(self, key: int) -> int:\n        # Implement get method\n        pass\n\n    def put(self, key: int, value: int) -> None:\n        # Implement put method\n        pass\n"
+    },
+    "driverCode": {
+      "javascript": "const _input = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst _capacity = parseInt(_input[0]);\nconst lruCache = new LRUCache(_capacity);\n\nfor (let i = 1; i < _input.length; i++) {\n    const [operation, ...args] = _input[i].split(' ');\n    if (operation === 'put') {\n        lruCache.put(parseInt(args[0]), parseInt(args[1]));\n    } else if (operation === 'get') {\n        console.log(lruCache.get(parseInt(args[0])));\n    }\n}\n",
+      "python3": "import sys\n\ndef main():\n    _input = sys.stdin.read().strip().split('\\n')\n    capacity = int(_input[0])\n    lru_cache = LRUCache(capacity)\n\n    for i in range(1, len(_input)):\n        operation, *args = _input[i].split(' ')\n        if operation == 'put':\n            lru_cache.put(int(args[0]), int(args[1]))\n        elif operation == 'get':\n            print(lru_cache.get(int(args[0])))\n\nmain()\n"
+    },
+    "referenceSolutions": {
+      "javascript": "class LRUCache {\n    constructor(capacity) {\n        this.capacity = capacity;\n        this.cache = new Map();\n    }\n\n    get(key) {\n        if (!this.cache.has(key)) {\n            return -1;\n        }\n        const value = this.cache.get(key);\n        // Move the accessed item to the end\n        this.cache.delete(key);\n        this.cache.set(key, value);\n        return value;\n    }\n\n    put(key, value) {\n        if (this.cache.has(key)) {\n            // Remove and reinsert the item to mark it as recently used\n            this.cache.delete(key);\n        } else if (this.cache.size >= this.capacity) {\n            // Remove the least recently used (first) item\n            const firstKey = this.cache.keys().next().value;\n            this.cache.delete(firstKey);\n        }\n        this.cache.set(key, value);\n    }\n}\n",
+      "python3": "class LRUCache:\n\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        # Mark as recently used by moving it to the end\n        self.order.remove(key)\n        self.order.append(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            # Update order to mark as recently used\n            self.order.remove(key)\n        elif len(self.cache) >= self.capacity:\n            # Remove the least recently used item\n            oldest_key = self.order.pop(0)\n            del self.cache[oldest_key]\n\n        # Insert the element\n        self.cache[key] = value\n        self.order.append(key)\n"
+    },
+    "tagSlugs": [
+      "array",
+      "linked-list",
+      "hash-table"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 74,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 75,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\ndesign an LRU cache\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 10417,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1168,
+          "completion_tokens": 1713,
+          "total_tokens": 2881,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Design LRU Cache\",\"description\":\"You need to design a data structure for a Least Recently Used (LRU) cache. It should support the following operations: `get(key)` and `put(key, value)`. \\n\\n- `get(key)`: Retrieve the value of the key if the key exists in the cache, otherwise return `-1`.\\n- `put(key, value)`: Update the value of the key if the key exists. Otherwise, add the key-value pair to the cache. If the number of keys exceeds the capacity from this operation, evict the least recently used key.\\n\\nThe cache should operate in `O(1)` time complexity for both `get` and `put` operations.\",\"difficulty\":\"Medium\",\"sampleTestCases\":[{\"input\":\"2\\nput 1 1\\nput 2 2\\nget 1\\nput 3 3\\nget 2\\nput 4 4\\nget 1\\nget 3\\nget 4\\n\",\"output\":\"1\\n-1\\n-1\\n3\\n4\\n\",\"explanation\":\"After initializing the cache with a capacity of 2:\\n- `put(1, 1)` stores key=1 value=1.\\n- `put(2, 2)` stores key=2 value=2.\\n- `get(1)` returns 1 and marks key=1 as recently used.\\n- `put(3, 3)` evicts key=2 as it is the least recently used and adds key=3 value=3.\\n- `get(2)` returns -1 since key=2 was evicted.\\n- `put(4, 4)` evicts key=1 and adds key=4 value=4.\\n- `get(1)` returns -1 since key=1 was evicted.\\n- `get(3)` returns 3.\\n- `get(4)` returns 4.\"},{\"input\":\"1\\nput 2 1\\nput 2 2\\nget 2\\n\",\"output\":\"2\\n\",\"explanation\":\"Initially, set capacity=1:\\n- `put(2, 1)` stores key=2 value=1.\\n- `put(2, 2)` updates existing key=2 with value=2 to ensure it's the most recently used.\\n- `get(2)` returns 2.\"}],\"testCases\":[{\"id\":1,\"input\":\"3\\nput 1 1\\nput 2 2\\nput 3 3\\nput 4 4\\nget 4\\nget 3\\nget 2\\nget 1\\nput 5 5\\nget 1\\nget 2\\nget 3\\nget 4\\nget 5\\n\",\"expectedOutput\":\"4\\n3\\n2\\n-1\\n-1\\n2\\n3\\n-1\\n5\\n\",\"explanation\":null},{\"id\":2,\"input\":\"0\\nput 1 1\\nget 1\\n\",\"expectedOutput\":\"-1\\n\",\"explanation\":null},{\"id\":3,\"input\":\"2\\nput 3 1\\nput 2 2\\nput 1 1\\nput 5 5\\nput 4 4\\nget 1\\nget 2\\nget 3\\nget 4\\nget 5\\n\",\"expectedOutput\":\"-1\\n2\\n-1\\n4\\n5\\n\",\"explanation\":null},{\"id\":4,\"input\":\"1\\nput 2 1\\nget 2\\nput 3 2\\nget 2\\nget 3\\n\",\"expectedOutput\":\"1\\n-1\\n2\\n\",\"explanation\":null},{\"id\":5,\"input\":\"2\\nput 2 1\\nget 2\\nput 3 2\\nget 2\\nput 4 1\\nget 3\\nget 4\\n\",\"expectedOutput\":\"1\\n1\\n-1\\n1\\n\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"class LRUCache {\\n    constructor(capacity) {\\n        // Implement the constructor\\n    }\\n\\n    get(key) {\\n        // Implement get method\\n    }\\n\\n    put(key, value) {\\n        // Implement put method\\n    }\\n}\\n\",\"python3\":\"class LRUCache:\\n\\n    def __init__(self, capacity: int):\\n        # Implement the constructor\\n        pass\\n\\n    def get(self, key: int) -> int:\\n        # Implement get method\\n        pass\\n\\n    def put(self, key: int, value: int) -> None:\\n        # Implement put method\\n        pass\\n\"},\"driverCode\":{\"javascript\":\"const _input = require('fs').readFileSync(0, 'utf8').trim().split('\\\\n');\\nconst _capacity = parseInt(_input[0]);\\nconst lruCache = new LRUCache(_capacity);\\n\\nfor (let i = 1; i < _input.length; i++) {\\n    const [operation, ...args] = _input[i].split(' ');\\n    if (operation === 'put') {\\n        lruCache.put(parseInt(args[0]), parseInt(args[1]));\\n    } else if (operation === 'get') {\\n        console.log(lruCache.get(parseInt(args[0])));\\n    }\\n}\\n\",\"python3\":\"import sys\\n\\ndef main():\\n    _input = sys.stdin.read().strip().split('\\\\n')\\n    capacity = int(_input[0])\\n    lru_cache = LRUCache(capacity)\\n\\n    for i in range(1, len(_input)):\\n        operation, *args = _input[i].split(' ')\\n        if operation == 'put':\\n            lru_cache.put(int(args[0]), int(args[1]))\\n        elif operation == 'get':\\n            print(lru_cache.get(int(args[0])))\\n\\nmain()\\n\"},\"referenceSolutions\":{\"javascript\":\"class LRUCache {\\n    constructor(capacity) {\\n        this.capacity = capacity;\\n        this.cache = new Map();\\n    }\\n\\n    get(key) {\\n        if (!this.cache.has(key)) {\\n            return -1;\\n        }\\n        const value = this.cache.get(key);\\n        // Move the accessed item to the end\\n        this.cache.delete(key);\\n        this.cache.set(key, value);\\n        return value;\\n    }\\n\\n    put(key, value) {\\n        if (this.cache.has(key)) {\\n            // Remove and reinsert the item to mark it as recently used\\n            this.cache.delete(key);\\n        } else if (this.cache.size >= this.capacity) {\\n            // Remove the least recently used (first) item\\n            const firstKey = this.cache.keys().next().value;\\n            this.cache.delete(firstKey);\\n        }\\n        this.cache.set(key, value);\\n    }\\n}\\n\",\"python3\":\"class LRUCache:\\n\\n    def __init__(self, capacity: int):\\n        self.capacity = capacity\\n        self.cache = {}\\n        self.order = []\\n\\n    def get(self, key: int) -> int:\\n        if key not in self.cache:\\n            return -1\\n        # Mark as recently used by moving it to the end\\n        self.order.remove(key)\\n        self.order.append(key)\\n        return self.cache[key]\\n\\n    def put(self, key: int, value: int) -> None:\\n        if key in self.cache:\\n            # Update order to mark as recently used\\n            self.order.remove(key)\\n        elif len(self.cache) >= self.capacity:\\n            # Remove the least recently used item\\n            oldest_key = self.order.pop(0)\\n            del self.cache[oldest_key]\\n\\n        # Insert the element\\n        self.cache[key] = value\\n        self.order.append(key)\\n\"},\"tagSlugs\":[\"array\",\"linked-list\",\"hash-table\"]}"
+      }
+    }
+  ]
+}

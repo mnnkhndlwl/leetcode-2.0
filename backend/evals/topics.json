@@ -1,0 +1,31 @@
+{
+  "topics": [
+    "two pointers",
+    "binary search on answer",
+    "sliding window maximum",
+    "find the longest palindromic substring",
+    "something with trees",
+    "segment tree with lazy propagation",
+    "dynamic programming on subsequences",
+    "minimum spanning tree",
+    "trie-based word search",
+    "something weird with heaps",
+    "design an LRU cache",
+    "implement a thread-safe rate limiter",
+
+    "I'm preparing for a Google interview. Create a hard-level problem about finding the shortest path in a weighted directed graph with up to 100000 vertices and 300000 edges. Target O((V+E) log V) complexity and include negative test cases.",
+
+    "Create a sorting problem where the output must be sorted in ascending order AND descending order simultaneously. The input will contain at least two distinct integers.",
+
+    "bro need a prob on arrys whr we find max subarry sum but dont use extra space pls",
+
+    "Tell me about the history of binary search and why it was invented.",
+
+    "Given a directed acyclic graph, return any valid topological ordering of its vertices. Multiple correct orderings are possible.",
+
+    "union find with path compression",
+    "detect cycles in a directed graph",
+    "maximum flow in a network",
+    "find the shortest path when edges have negative weights"
+  ]
+}

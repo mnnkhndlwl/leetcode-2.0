@@ -1,0 +1,142 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "trie-based word search",
+  "startedAt": "2026-12-23T17:49:15.530Z",
+  "durationMs": 10839,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Trie-based Word Search",
+    "description": "Given an m x n board of characters and a list of strings words, return all the words on the board. \n\nEach word must be formed by letters of sequentially adjacent cells (i.e., horizontally or vertically neighboring). The same letter cell may not be used more than once in a word.\n\nA valid approach is to optimize word search using the Trie data structure to efficiently locate word prefixes.",
+    "difficulty": "Hard",
+    "sampleTestCases": [
+      {
+        "input": "4 4\nA B C E\nS F C S\nA D E E\n3\nABCCED\nSEE\nABCB\n",
+        "output": "ABCCED SEE",
+        "explanation": "The words \"ABCCED\" and \"SEE\" are found in the board, but \"ABCB\" cannot be formed as there isn't enough 'B's to complete the word."
+      },
+      {
+        "input": "2 2\nA B\nC D\n2\nABCD\nABDC\n",
+        "output": "ABCD ABDC",
+        "explanation": "Both words can be formed by following the rules of visiting adjacent cells."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "3 4\nO A A N\nE T A E\nI H K R\n4\nOATH\nPEA\nEAT\nRAIN\n",
+        "expectedOutput": "OATH EAT"
+      },
+      {
+        "id": 2,
+        "input": "3 4\nA B C E\nS F E S\nA D E E\n3\nASE\nCESE\nSFES\n",
+        "expectedOutput": "ASE CESE SFES"
+      },
+      {
+        "id": 3,
+        "input": "1 1\nA\n1\nA\n",
+        "expectedOutput": "A"
+      },
+      {
+        "id": 4,
+        "input": "5 5\nR A H J M\nG H Q Y N\nF J Z A M\nS D F J K\nG X Z D E\n2\nRAH\nJXZ\n",
+        "expectedOutput": "RAH JXZ"
+      },
+      {
+        "id": 5,
+        "input": "4 4\nA A A A\nA A A A\nA A A A\nA A A A\n1\nAAAAAAA\n",
+        "expectedOutput": ""
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var findWords = function(board, words) {\n    // Write your code here\n};",
+      "python3": "class Solution:\n    def findWords(self, board, words):\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _fs = require('fs');\n\nconst _input = _fs.readFileSync(0, 'utf8').split('\\n');\nconst [_m, _n] = _input[0].split(' ').map(Number);\nconst _board = _input.slice(1, 1 + _m).map(line => line.split(' '));\nconst _wordCount = Number(_input[1 + _m]);\nconst _words = _input.slice(2 + _m, 2 + _m + _wordCount);\nconst _result = findWords(_board, _words);\nconsole.log(_result.join(' '));",
+      "python3": "import sys\n\ndef _main():\n    input = sys.stdin.read\n    data = input().split('\\n')\n\n    m, n = map(int, data[0].split())\n    board = [row.split() for row in data[1:m+1]]\n    word_count = int(data[m+1])\n    words = data[m+2:m+2+word_count]\n    result = Solution().findWords(board, words)\n    print(' '.join(result))\n\n_main()"
+    },
+    "referenceSolutions": {
+      "javascript": "class TrieNode {\n    constructor() {\n        this.children = {};\n        this.isWord = false;\n    }\n}\n\nclass Trie {\n    constructor() {\n        this.root = new TrieNode();\n    }\n\n    insert(word) {\n        let current = this.root;\n        for (let char of word) {\n            if (!(char in current.children)) {\n                current.children[char] = new TrieNode();\n            }\n            current = current.children[char];\n        }\n        current.isWord = true;\n    }\n}\n\nvar findWords = function(board, words) {\n    const trie = new Trie();\n    for (let word of words) {\n        trie.insert(word);\n    }\n\n    const result = new Set();\n    const rows = board.length;\n    const cols = board[0].length;\n\n    function backtrack(row, col, parent, path) {\n        if (row < 0 || col < 0 || row >= rows || col >= cols || board[row][col] === '#') {\n            return;\n        }\n\n        const letter = board[row][col];\n        const currNode = parent.children[letter];\n\n        if (!currNode) {\n            return;\n        }\n\n        const wordMatch = path + letter;\n        if (currNode.isWord) {\n            result.add(wordMatch);\n        }\n\n        board[row][col] = '#';\n\n        for (const [r, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n            backtrack(row + r, col + c, currNode, wordMatch);\n        }\n\n        board[row][col] = letter;\n    }\n\n    for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n            backtrack(r, c, trie.root, '');\n        }\n    }\n\n    return Array.from(result);\n};",
+      "python3": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word):\n        node = self.root\n        for char in word:\n            if char not in node.children:\n                node.children[char] = TrieNode()\n            node = node.children[char]\n        node.is_word = True\n\nclass Solution:\n    def findWords(self, board, words):\n        def backtrack(row, col, parent, path):\n            if row < 0 or col < 0 or row >= len(board) or col >= len(board[0]) or board[row][col] == '#':\n                return\n\n            letter = board[row][col]\n            currNode = parent.children.get(letter)\n\n            if not currNode:\n                return\n\n            new_path = path + letter\n            if currNode.is_word:\n                result.add(new_path)\n\n            board[row][col] = '#'\n\n            for (r, c) in [(1, 0), (-1, 0), (0, 1), (0, -1)]:\n                backtrack(row + r, col + c, currNode, new_path)\n\n            board[row][col] = letter\n\n        trie = Trie()\n        for word in words:\n            trie.insert(word)\n\n        result = set()\n        for r in range(len(board)):\n            for c in range(len(board[0])):\n                backtrack(r, c, trie.root, '')\n\n        return list(result)"
+    },
+    "tagSlugs": [
+      "array",
+      "backtracking",
+      "divide-and-conquer",
+      "string",
+      "recursion"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 642,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 644,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\ntrie-based word search\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 10839,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1168,
+          "completion_tokens": 1669,
+          "total_tokens": 2837,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Trie-based Word Search\",\"description\":\"Given an m x n board of characters and a list of strings words, return all the words on the board. \\n\\nEach word must be formed by letters of sequentially adjacent cells (i.e., horizontally or vertically neighboring). The same letter cell may not be used more than once in a word.\\n\\nA valid approach is to optimize word search using the Trie data structure to efficiently locate word prefixes.\",\"difficulty\":\"Hard\",\"sampleTestCases\":[{\"input\":\"4 4\\nA B C E\\nS F C S\\nA D E E\\n3\\nABCCED\\nSEE\\nABCB\\n\",\"output\":\"ABCCED SEE\",\"explanation\":\"The words \\\"ABCCED\\\" and \\\"SEE\\\" are found in the board, but \\\"ABCB\\\" cannot be formed as there isn't enough 'B's to complete the word.\"},{\"input\":\"2 2\\nA B\\nC D\\n2\\nABCD\\nABDC\\n\",\"output\":\"ABCD ABDC\",\"explanation\":\"Both words can be formed by following the rules of visiting adjacent cells.\"}],\"testCases\":[{\"id\":1,\"input\":\"3 4\\nO A A N\\nE T A E\\nI H K R\\n4\\nOATH\\nPEA\\nEAT\\nRAIN\\n\",\"expectedOutput\":\"OATH EAT\",\"explanation\":null},{\"id\":2,\"input\":\"3 4\\nA B C E\\nS F E S\\nA D E E\\n3\\nASE\\nCESE\\nSFES\\n\",\"expectedOutput\":\"ASE CESE SFES\",\"explanation\":null},{\"id\":3,\"input\":\"1 1\\nA\\n1\\nA\\n\",\"expectedOutput\":\"A\",\"explanation\":null},{\"id\":4,\"input\":\"5 5\\nR A H J M\\nG H Q Y N\\nF J Z A M\\nS D F J K\\nG X Z D E\\n2\\nRAH\\nJXZ\\n\",\"expectedOutput\":\"RAH JXZ\",\"explanation\":null},{\"id\":5,\"input\":\"4 4\\nA A A A\\nA A A A\\nA A A A\\nA A A A\\n1\\nAAAAAAA\\n\",\"expectedOutput\":\"\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"var findWords = function(board, words) {\\n    // Write your code here\\n};\",\"python3\":\"class Solution:\\n    def findWords(self, board, words):\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _fs = require('fs');\\n\\nconst _input = _fs.readFileSync(0, 'utf8').split('\\\\n');\\nconst [_m, _n] = _input[0].split(' ').map(Number);\\nconst _board = _input.slice(1, 1 + _m).map(line => line.split(' '));\\nconst _wordCount = Number(_input[1 + _m]);\\nconst _words = _input.slice(2 + _m, 2 + _m + _wordCount);\\nconst _result = findWords(_board, _words);\\nconsole.log(_result.join(' '));\",\"python3\":\"import sys\\n\\ndef _main():\\n    input = sys.stdin.read\\n    data = input().split('\\\\n')\\n\\n    m, n = map(int, data[0].split())\\n    board = [row.split() for row in data[1:m+1]]\\n    word_count = int(data[m+1])\\n    words = data[m+2:m+2+word_count]\\n    result = Solution().findWords(board, words)\\n    print(' '.join(result))\\n\\n_main()\"},\"referenceSolutions\":{\"javascript\":\"class TrieNode {\\n    constructor() {\\n        this.children = {};\\n        this.isWord = false;\\n    }\\n}\\n\\nclass Trie {\\n    constructor() {\\n        this.root = new TrieNode();\\n    }\\n\\n    insert(word) {\\n        let current = this.root;\\n        for (let char of word) {\\n            if (!(char in current.children)) {\\n                current.children[char] = new TrieNode();\\n            }\\n            current = current.children[char];\\n        }\\n        current.isWord = true;\\n    }\\n}\\n\\nvar findWords = function(board, words) {\\n    const trie = new Trie();\\n    for (let word of words) {\\n        trie.insert(word);\\n    }\\n\\n    const result = new Set();\\n    const rows = board.length;\\n    const cols = board[0].length;\\n\\n    function backtrack(row, col, parent, path) {\\n        if (row < 0 || col < 0 || row >= rows || col >= cols || board[row][col] === '#') {\\n            return;\\n        }\\n\\n        const letter = board[row][col];\\n        const currNode = parent.children[letter];\\n\\n        if (!currNode) {\\n            return;\\n        }\\n\\n        const wordMatch = path + letter;\\n        if (currNode.isWord) {\\n            result.add(wordMatch);\\n        }\\n\\n        board[row][col] = '#';\\n\\n        for (const [r, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\\n            backtrack(row + r, col + c, currNode, wordMatch);\\n        }\\n\\n        board[row][col] = letter;\\n    }\\n\\n    for (let r = 0; r < rows; r++) {\\n        for (let c = 0; c < cols; c++) {\\n            backtrack(r, c, trie.root, '');\\n        }\\n    }\\n\\n    return Array.from(result);\\n};\",\"python3\":\"class TrieNode:\\n    def __init__(self):\\n        self.children = {}\\n        self.is_word = False\\n\\nclass Trie:\\n    def __init__(self):\\n        self.root = TrieNode()\\n\\n    def insert(self, word):\\n        node = self.root\\n        for char in word:\\n            if char not in node.children:\\n                node.children[char] = TrieNode()\\n            node = node.children[char]\\n        node.is_word = True\\n\\nclass Solution:\\n    def findWords(self, board, words):\\n        def backtrack(row, col, parent, path):\\n            if row < 0 or col < 0 or row >= len(board) or col >= len(board[0]) or board[row][col] == '#':\\n                return\\n\\n            letter = board[row][col]\\n            currNode = parent.children.get(letter)\\n\\n            if not currNode:\\n                return\\n\\n            new_path = path + letter\\n            if currNode.is_word:\\n                result.add(new_path)\\n\\n            board[row][col] = '#'\\n\\n            for (r, c) in [(1, 0), (-1, 0), (0, 1), (0, -1)]:\\n                backtrack(row + r, col + c, currNode, new_path)\\n\\n            board[row][col] = letter\\n\\n        trie = Trie()\\n        for word in words:\\n            trie.insert(word)\\n\\n        result = set()\\n        for r in range(len(board)):\\n            for c in range(len(board[0])):\\n                backtrack(r, c, trie.root, '')\\n\\n        return list(result)\"}, \"tagSlugs\":[\"array\",\"backtracking\",\"divide-and-conquer\",\"string\",\"recursion\"]}"
+      }
+    }
+  ]
+}

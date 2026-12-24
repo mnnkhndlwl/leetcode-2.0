@@ -1,0 +1,145 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "two pointers",
+  "startedAt": "2026-12-23T17:48:02.888Z",
+  "durationMs": 6542,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Longest Substring with At Most Two Distinct Characters",
+    "description": "Given a string `s`, find the length of the longest substring that contains at most two distinct characters.\n\n### Example:\n\n`Input`: `s = \"eceba\"`\n\n`Output`: `3`\n\n**Explanation**: The substring is \"ece\" with length 3.\n\n### Constraints:\n- `1 <= s.length <= 10^5`\n- `s` consists of English letters.",
+    "difficulty": "Medium",
+    "sampleTestCases": [
+      {
+        "input": "eceba",
+        "output": "3",
+        "explanation": "The substring is 'ece' with length 3."
+      },
+      {
+        "input": "ccaabbb",
+        "output": "5",
+        "explanation": "The substring is 'aabbb' with length 5."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "aaaaa",
+        "expectedOutput": "5",
+        "explanation": "All characters are the same, so the whole string is the longest substring."
+      },
+      {
+        "id": 2,
+        "input": "a",
+        "expectedOutput": "1",
+        "explanation": "Single character string, itself is the longest substring."
+      },
+      {
+        "id": 3,
+        "input": "abaccc",
+        "expectedOutput": "4",
+        "explanation": "The substring 'bacc' is the longest with at most two distinct characters."
+      },
+      {
+        "id": 4,
+        "input": "abcadcacacaca",
+        "expectedOutput": "7",
+        "explanation": "The substring 'acacaca' is the longest with two distinct characters."
+      },
+      {
+        "id": 5,
+        "input": "",
+        "expectedOutput": "0",
+        "explanation": "An empty string returns a length of 0."
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var lengthOfLongestSubstringTwoDistinct = function(s) {\n    // Write your code here\n};",
+      "python3": "class Solution:\n    def lengthOfLongestSubstringTwoDistinct(self, s: str) -> int:\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _s = require('fs').readFileSync(0, 'utf8').trim();\nconst _res = lengthOfLongestSubstringTwoDistinct(_s);\nconsole.log(_res);",
+      "python3": "import sys\n\ndef _main():\n    s = sys.stdin.read().strip()\n    res = Solution().lengthOfLongestSubstringTwoDistinct(s)\n    print(res)\n\n_main()"
+    },
+    "referenceSolutions": {
+      "javascript": "var lengthOfLongestSubstringTwoDistinct = function(s) {\n    let maxLength = 0;\n    let left = 0;\n    const count = new Map();\n    for (let right = 0; right < s.length; right++) {\n        count.set(s[right], (count.get(s[right]) || 0) + 1);\n        while (count.size > 2) {\n            count.set(s[left], count.get(s[left]) - 1);\n            if (count.get(s[left]) === 0) {\n                count.delete(s[left]);\n            }\n            left++;\n        }\n        maxLength = Math.max(maxLength, right - left + 1);\n    }\n    return maxLength;\n};",
+      "python3": "class Solution:\n    def lengthOfLongestSubstringTwoDistinct(self, s: str) -> int:\n        maxLength = 0\n        left = 0\n        count = {}\n        for right in range(len(s)):\n            count[s[right]] = count.get(s[right], 0) + 1\n            while len(count) > 2:\n                count[s[left]] -= 1\n                if count[s[left]] == 0:\n                    del count[s[left]]\n                left += 1\n            maxLength = max(maxLength, right - left + 1)\n        return maxLength"
+    },
+    "tagSlugs": [
+      "two-pointers",
+      "string",
+      "sliding-window"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 545,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 549,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\ntwo pointers\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 6542,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1165,
+          "completion_tokens": 811,
+          "total_tokens": 1976,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Longest Substring with At Most Two Distinct Characters\",\"description\":\"Given a string `s`, find the length of the longest substring that contains at most two distinct characters.\\n\\n### Example:\\n\\n`Input`: `s = \\\"eceba\\\"`\\n\\n`Output`: `3`\\n\\n**Explanation**: The substring is \\\"ece\\\" with length 3.\\n\\n### Constraints:\\n- `1 <= s.length <= 10^5`\\n- `s` consists of English letters.\",\"difficulty\":\"Medium\",\"sampleTestCases\":[{\"input\":\"eceba\",\"output\":\"3\",\"explanation\":\"The substring is 'ece' with length 3.\"},{\"input\":\"ccaabbb\",\"output\":\"5\",\"explanation\":\"The substring is 'aabbb' with length 5.\"}],\"testCases\":[{\"id\":1,\"input\":\"aaaaa\",\"expectedOutput\":\"5\",\"explanation\":\"All characters are the same, so the whole string is the longest substring.\"},{\"id\":2,\"input\":\"a\",\"expectedOutput\":\"1\",\"explanation\":\"Single character string, itself is the longest substring.\"},{\"id\":3,\"input\":\"abaccc\",\"expectedOutput\":\"4\",\"explanation\":\"The substring 'bacc' is the longest with at most two distinct characters.\"},{\"id\":4,\"input\":\"abcadcacacaca\",\"expectedOutput\":\"7\",\"explanation\":\"The substring 'acacaca' is the longest with two distinct characters.\"},{\"id\":5,\"input\":\"\",\"expectedOutput\":\"0\",\"explanation\":\"An empty string returns a length of 0.\"}],\"codeTemplates\":{\"javascript\":\"var lengthOfLongestSubstringTwoDistinct = function(s) {\\n    // Write your code here\\n};\",\"python3\":\"class Solution:\\n    def lengthOfLongestSubstringTwoDistinct(self, s: str) -> int:\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _s = require('fs').readFileSync(0, 'utf8').trim();\\nconst _res = lengthOfLongestSubstringTwoDistinct(_s);\\nconsole.log(_res);\",\"python3\":\"import sys\\n\\ndef _main():\\n    s = sys.stdin.read().strip()\\n    res = Solution().lengthOfLongestSubstringTwoDistinct(s)\\n    print(res)\\n\\n_main()\"},\"referenceSolutions\":{\"javascript\":\"var lengthOfLongestSubstringTwoDistinct = function(s) {\\n    let maxLength = 0;\\n    let left = 0;\\n    const count = new Map();\\n    for (let right = 0; right < s.length; right++) {\\n        count.set(s[right], (count.get(s[right]) || 0) + 1);\\n        while (count.size > 2) {\\n            count.set(s[left], count.get(s[left]) - 1);\\n            if (count.get(s[left]) === 0) {\\n                count.delete(s[left]);\\n            }\\n            left++;\\n        }\\n        maxLength = Math.max(maxLength, right - left + 1);\\n    }\\n    return maxLength;\\n};\",\"python3\":\"class Solution:\\n    def lengthOfLongestSubstringTwoDistinct(self, s: str) -> int:\\n        maxLength = 0\\n        left = 0\\n        count = {}\\n        for right in range(len(s)):\\n            count[s[right]] = count.get(s[right], 0) + 1\\n            while len(count) > 2:\\n                count[s[left]] -= 1\\n                if count[s[left]] == 0:\\n                    del count[s[left]]\\n                left += 1\\n            maxLength = max(maxLength, right - left + 1)\\n        return maxLength\"},\"tagSlugs\":[\"two-pointers\",\"string\",\"sliding-window\"]}"
+      }
+    }
+  ]
+}

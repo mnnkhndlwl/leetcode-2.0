@@ -1,0 +1,141 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "maximum flow in a network",
+  "startedAt": "2026-12-23T17:50:57.489Z",
+  "durationMs": 11988,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Maximum Flow in a Network",
+    "description": "You are given a network represented as a directed graph where each edge has a capacity. No node except the source and sink can have a net flow. Find the maximum flow from the source node to the sink node.\n\n**Input Format**:\n- The first line contains three integers `n`, `m`, and `c`, where `n` is the number of nodes (labeled from 0 to n-1), `m` is the number of directed edges, and `c` is the total number of capacity descriptions.\n- The second line contains two integers, `source` and `sink`, representing the source and the sink nodes.\n- The next `m` lines each contain two integers `u` and `v` indicating a directed edge from node `u` to node `v`.\n- The next `c` lines contain three integers `u`, `v`, and `cap`, indicating an edge from node `u` to node `v` with a capacity of `cap`.\n\n**Output Format**:\n- Output a single integer representing the maximum flow from the source to the sink.\n\n**Constraints**:\n- `1 <= n <= 100`\n- `0 <= m <= n*(n-1)`\n- `0 <= c <= m`\n- `0 <= u, v < n`\n- `0 <= cap <= 1000`\n- `0 <= source, sink < n`\n- `source != sink`\n\n**Example:**",
+    "difficulty": "Hard",
+    "sampleTestCases": [
+      {
+        "input": "4 5 5\n0 3\n0 1\n0 2\n1 2\n1 3\n2 3\n0 1 100\n0 2 100\n1 2 1\n1 3 100\n2 3 100\n",
+        "output": "200",
+        "explanation": "The network diagram shows a total possible flow of 100 from 0->1->3 and 100 from 0->2->3, leading to maximum flow 200."
+      },
+      {
+        "input": "3 3 2\n0 2\n0 1\n1 2\n0 1 50\n1 2 50\n",
+        "output": "50",
+        "explanation": "The maximum flow is limited by the capacity 50 from node 0 to 1, and then 1 to 2, producing a max flow of 50."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "3 3 3\n0 2\n0 1\n1 2\n0 2\n0 1 100\n1 2 100\n0 2 10\n",
+        "expectedOutput": "110"
+      },
+      {
+        "id": 2,
+        "input": "6 7 7\n0 5\n0 1\n0 2\n1 3\n1 4\n2 4\n3 5\n4 5\n0 1 13\n0 2 10\n1 3 4\n1 4 9\n2 4 15\n3 5 10\n4 5 10\n",
+        "expectedOutput": "23"
+      },
+      {
+        "id": 3,
+        "input": "5 5 4\n0 4\n0 1\n1 4\n0 2\n2 3\n0 1 10\n1 4 10\n0 2 5\n2 3 5\n",
+        "expectedOutput": "10"
+      },
+      {
+        "id": 4,
+        "input": "4 4 3\n0 3\n0 1\n0 2\n2 3\n0 1 10\n0 2 5\n2 3 5\n",
+        "expectedOutput": "10"
+      },
+      {
+        "id": 5,
+        "input": "7 9 9\n0 6\n0 1\n0 2\n1 3\n1 4\n2 4\n3 5\n4 5\n5 6\n0 1 3\n0 2 2\n1 3 2\n1 4 2\n2 4 1\n3 5 3\n4 5 2\n5 6 5\n",
+        "expectedOutput": "4"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "function maxFlow(n, m, c, source, sink, edges, capacities) {\n    // Write your code here\n}\n",
+      "python3": "class Solution:\n    def maxFlow(self, n, m, c, source, sink, edges, capacities):\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean);\nlet index = 0;\nconst n = parseInt(_d[index++]);\nconst m = parseInt(_d[index++]);\nconst c = parseInt(_d[index++]);\nconst source = parseInt(_d[index++]);\nconst sink = parseInt(_d[index++]);\nconst edges = [];\nfor (let i = 0; i < m; i++) {\n    const u = parseInt(_d[index++]);\n    const v = parseInt(_d[index++]);\n    edges.push([u, v]);\n}\nconst capacities = [];\nfor (let i = 0; i < c; i++) {\n    const u = parseInt(_d[index++]);\n    const v = parseInt(_d[index++]);\n    const cap = parseInt(_d[index++]);\n    capacities.push([u, v, cap]);\n}\nconst result = maxFlow(n, m, c, source, sink, edges, capacities);\nconsole.log(result);\n",
+      "python3": "import sys\n\n\ndef _main():\n    data = sys.stdin.read().split()\n    index = 0\n    n = int(data[index])\n    index += 1\n    m = int(data[index])\n    index += 1\n    c = int(data[index])\n    index += 1\n    source = int(data[index])\n    index += 1\n    sink = int(data[index])\n    index += 1\n    edges = []\n    for _ in range(m):\n        u = int(data[index])\n        index += 1\n        v = int(data[index])\n        index += 1\n        edges.append((u, v))\n    capacities = []\n    for _ in range(c):\n        u = int(data[index])\n        index += 1\n        v = int(data[index])\n        index += 1\n        cap = int(data[index])\n        index += 1\n        capacities.append((u, v, cap))\n\n    result = Solution().maxFlow(n, m, c, source, sink, edges, capacities)\n    print(result)\n\n\nif __name__ == \"__main__\":\n    _main()"
+    },
+    "referenceSolutions": {
+      "javascript": "function maxFlow(n, m, c, source, sink, edges, capacities) {\n    const capacity = Array.from({ length: n }, () => Array(n).fill(0));\n    capacities.forEach(([u, v, cap]) => {\n        capacity[u][v] += cap;\n    });\n    let max_flow = 0;\n    while (true) {\n        const parent = Array(n).fill(-1);\n        const visited = Array(n).fill(false);\n        const queue = [source];\n        visited[source] = true;\n        while (queue.length > 0) {\n            const u = queue.shift();\n            if (u === sink) break;\n            for (let v = 0; v < n; v++) {\n                if (!visited[v] && capacity[u][v] > 0) {\n                    queue.push(v);\n                    visited[v] = true;\n                    parent[v] = u;\n                }\n            }\n        }\n        if (!visited[sink]) break;\n        let path_flow = Infinity;\n        for (let v = sink; v !== source; v = parent[v]) {\n            const u = parent[v];\n            path_flow = Math.min(path_flow, capacity[u][v]);\n        }\n        for (let v = sink; v !== source; v = parent[v]) {\n            const u = parent[v];\n            capacity[u][v] -= path_flow;\n            capacity[v][u] += path_flow;\n        }\n        max_flow += path_flow;\n    }\n    return max_flow;\n}\n",
+      "python3": "class Solution:\n    def maxFlow(self, n, m, c, source, sink, edges, capacities):\n        from collections import deque\n\n        def bfs(source, sink):\n            visited = [-1] * n\n            queue = deque([source])\n            visited[source] = source\n            while queue:\n                u = queue.popleft()\n                for v in range(n):\n                    if visited[v] == -1 and capacity[u][v] > 0:\n                        queue.append(v)\n                        visited[v] = u\n                        if v == sink:\n                            return visited\n            return visited\n\n        capacity = [[0] * n for _ in range(n)]\n        for u, v, cap in capacities:\n            capacity[u][v] += cap\n\n        max_flow = 0\n        while True:\n            parent = bfs(source, sink)\n            if parent[sink] == -1:\n                break\n            path_flow = float('Inf')\n            s = sink\n            while s != source:\n                path_flow = min(path_flow, capacity[parent[s]][s])\n                s = parent[s]\n            v = sink\n            while v != source:\n                u = parent[v]\n                capacity[u][v] -= path_flow\n                capacity[v][u] += path_flow\n                v = parent[v]\n            max_flow += path_flow\n\n        return max_flow\n"
+    },
+    "tagSlugs": [
+      "array",
+      "dynamic-programming",
+      "math",
+      "divide-and-conquer"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 91,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 92,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\nmaximum flow in a network\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 11988,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1168,
+          "completion_tokens": 2227,
+          "total_tokens": 3395,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Maximum Flow in a Network\",\"description\":\"You are given a network represented as a directed graph where each edge has a capacity. No node except the source and sink can have a net flow. Find the maximum flow from the source node to the sink node.\\n\\n**Input Format**:\\n- The first line contains three integers `n`, `m`, and `c`, where `n` is the number of nodes (labeled from 0 to n-1), `m` is the number of directed edges, and `c` is the total number of capacity descriptions.\\n- The second line contains two integers, `source` and `sink`, representing the source and the sink nodes.\\n- The next `m` lines each contain two integers `u` and `v` indicating a directed edge from node `u` to node `v`.\\n- The next `c` lines contain three integers `u`, `v`, and `cap`, indicating an edge from node `u` to node `v` with a capacity of `cap`.\\n\\n**Output Format**:\\n- Output a single integer representing the maximum flow from the source to the sink.\\n\\n**Constraints**:\\n- `1 <= n <= 100`\\n- `0 <= m <= n*(n-1)`\\n- `0 <= c <= m`\\n- `0 <= u, v < n`\\n- `0 <= cap <= 1000`\\n- `0 <= source, sink < n`\\n- `source != sink`\\n\\n**Example:**\",\"difficulty\":\"Hard\",\"sampleTestCases\":[{\"input\":\"4 5 5\\n0 3\\n0 1\\n0 2\\n1 2\\n1 3\\n2 3\\n0 1 100\\n0 2 100\\n1 2 1\\n1 3 100\\n2 3 100\\n\",\"output\":\"200\",\"explanation\":\"The network diagram shows a total possible flow of 100 from 0->1->3 and 100 from 0->2->3, leading to maximum flow 200.\"},{\"input\":\"3 3 2\\n0 2\\n0 1\\n1 2\\n0 1 50\\n1 2 50\\n\",\"output\":\"50\",\"explanation\":\"The maximum flow is limited by the capacity 50 from node 0 to 1, and then 1 to 2, producing a max flow of 50.\"}],\"testCases\":[{\"id\":1,\"input\":\"3 3 3\\n0 2\\n0 1\\n1 2\\n0 2\\n0 1 100\\n1 2 100\\n0 2 10\\n\",\"expectedOutput\":\"110\",\"explanation\":null},{\"id\":2,\"input\":\"6 7 7\\n0 5\\n0 1\\n0 2\\n1 3\\n1 4\\n2 4\\n3 5\\n4 5\\n0 1 13\\n0 2 10\\n1 3 4\\n1 4 9\\n2 4 15\\n3 5 10\\n4 5 10\\n\",\"expectedOutput\":\"23\",\"explanation\":null},{\"id\":3,\"input\":\"5 5 4\\n0 4\\n0 1\\n1 4\\n0 2\\n2 3\\n0 1 10\\n1 4 10\\n0 2 5\\n2 3 5\\n\",\"expectedOutput\":\"10\",\"explanation\":null},{\"id\":4,\"input\":\"4 4 3\\n0 3\\n0 1\\n0 2\\n2 3\\n0 1 10\\n0 2 5\\n2 3 5\\n\",\"expectedOutput\":\"10\",\"explanation\":null},{\"id\":5,\"input\":\"7 9 9\\n0 6\\n0 1\\n0 2\\n1 3\\n1 4\\n2 4\\n3 5\\n4 5\\n5 6\\n0 1 3\\n0 2 2\\n1 3 2\\n1 4 2\\n2 4 1\\n3 5 3\\n4 5 2\\n5 6 5\\n\",\"expectedOutput\":\"4\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"function maxFlow(n, m, c, source, sink, edges, capacities) {\\n    // Write your code here\\n}\\n\",\"python3\":\"class Solution:\\n    def maxFlow(self, n, m, c, source, sink, edges, capacities):\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _d = require('fs').readFileSync(0, 'utf8').split(/\\\\s+/).filter(Boolean);\\nlet index = 0;\\nconst n = parseInt(_d[index++]);\\nconst m = parseInt(_d[index++]);\\nconst c = parseInt(_d[index++]);\\nconst source = parseInt(_d[index++]);\\nconst sink = parseInt(_d[index++]);\\nconst edges = [];\\nfor (let i = 0; i < m; i++) {\\n    const u = parseInt(_d[index++]);\\n    const v = parseInt(_d[index++]);\\n    edges.push([u, v]);\\n}\\nconst capacities = [];\\nfor (let i = 0; i < c; i++) {\\n    const u = parseInt(_d[index++]);\\n    const v = parseInt(_d[index++]);\\n    const cap = parseInt(_d[index++]);\\n    capacities.push([u, v, cap]);\\n}\\nconst result = maxFlow(n, m, c, source, sink, edges, capacities);\\nconsole.log(result);\\n\",\"python3\":\"import sys\\n\\n\\ndef _main():\\n    data = sys.stdin.read().split()\\n    index = 0\\n    n = int(data[index])\\n    index += 1\\n    m = int(data[index])\\n    index += 1\\n    c = int(data[index])\\n    index += 1\\n    source = int(data[index])\\n    index += 1\\n    sink = int(data[index])\\n    index += 1\\n    edges = []\\n    for _ in range(m):\\n        u = int(data[index])\\n        index += 1\\n        v = int(data[index])\\n        index += 1\\n        edges.append((u, v))\\n    capacities = []\\n    for _ in range(c):\\n        u = int(data[index])\\n        index += 1\\n        v = int(data[index])\\n        index += 1\\n        cap = int(data[index])\\n        index += 1\\n        capacities.append((u, v, cap))\\n\\n    result = Solution().maxFlow(n, m, c, source, sink, edges, capacities)\\n    print(result)\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    _main()\"},\"referenceSolutions\":{\"javascript\":\"function maxFlow(n, m, c, source, sink, edges, capacities) {\\n    const capacity = Array.from({ length: n }, () => Array(n).fill(0));\\n    capacities.forEach(([u, v, cap]) => {\\n        capacity[u][v] += cap;\\n    });\\n    let max_flow = 0;\\n    while (true) {\\n        const parent = Array(n).fill(-1);\\n        const visited = Array(n).fill(false);\\n        const queue = [source];\\n        visited[source] = true;\\n        while (queue.length > 0) {\\n            const u = queue.shift();\\n            if (u === sink) break;\\n            for (let v = 0; v < n; v++) {\\n                if (!visited[v] && capacity[u][v] > 0) {\\n                    queue.push(v);\\n                    visited[v] = true;\\n                    parent[v] = u;\\n                }\\n            }\\n        }\\n        if (!visited[sink]) break;\\n        let path_flow = Infinity;\\n        for (let v = sink; v !== source; v = parent[v]) {\\n            const u = parent[v];\\n            path_flow = Math.min(path_flow, capacity[u][v]);\\n        }\\n        for (let v = sink; v !== source; v = parent[v]) {\\n            const u = parent[v];\\n            capacity[u][v] -= path_flow;\\n            capacity[v][u] += path_flow;\\n        }\\n        max_flow += path_flow;\\n    }\\n    return max_flow;\\n}\\n\",\"python3\":\"class Solution:\\n    def maxFlow(self, n, m, c, source, sink, edges, capacities):\\n        from collections import deque\\n\\n        def bfs(source, sink):\\n            visited = [-1] * n\\n            queue = deque([source])\\n            visited[source] = source\\n            while queue:\\n                u = queue.popleft()\\n                for v in range(n):\\n                    if visited[v] == -1 and capacity[u][v] > 0:\\n                        queue.append(v)\\n                        visited[v] = u\\n                        if v == sink:\\n                            return visited\\n            return visited\\n\\n        capacity = [[0] * n for _ in range(n)]\\n        for u, v, cap in capacities:\\n            capacity[u][v] += cap\\n\\n        max_flow = 0\\n        while True:\\n            parent = bfs(source, sink)\\n            if parent[sink] == -1:\\n                break\\n            path_flow = float('Inf')\\n            s = sink\\n            while s != source:\\n                path_flow = min(path_flow, capacity[parent[s]][s])\\n                s = parent[s]\\n            v = sink\\n            while v != source:\\n                u = parent[v]\\n                capacity[u][v] -= path_flow\\n                capacity[v][u] += path_flow\\n                v = parent[v]\\n            max_flow += path_flow\\n\\n        return max_flow\\n\"},\"tagSlugs\":[\"array\",\"dynamic-programming\",\"math\",\"divide-and-conquer\"]}"
+      }
+    }
+  ]
+}

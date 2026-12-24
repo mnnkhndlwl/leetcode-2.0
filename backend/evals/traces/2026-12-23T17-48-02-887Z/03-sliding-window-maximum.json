@@ -1,0 +1,141 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "sliding window maximum",
+  "startedAt": "2026-12-23T17:48:16.798Z",
+  "durationMs": 6907,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Sliding Window Maximum",
+    "description": "Given an array of integers `nums` and an integer `k`, find the maximum element in every contiguous subarray of size `k`. You need to return an array of these maximum values in the order of their appearance in the array.\n\n**Example:**\n\n```\nInput: nums = [1,3,-1,-3,5,3,6,7], k = 3\nOutput: [3,3,5,5,6,7]\n```\n\n**Explanation:**\n- The first window is [1, 3, -1] with max 3.\n- The second window is [3, -1, -3] with max 3.\n- The third window is [-1, -3, 5] with max 5.\n- The fourth window is [-3, 5, 3] with max 5.\n- The fifth window is [5, 3, 6] with max 6.\n- The sixth window is [3, 6, 7] with max 7.\n\n**Constraints:**\n\n- `1 <= k <= nums.length <= 10^5`\n- `-10^4 <= nums[i] <= 10^4`",
+    "difficulty": "Hard",
+    "sampleTestCases": [
+      {
+        "input": "8\n1 3 -1 -3 5 3 6 7\n3\n",
+        "output": "3 3 5 5 6 7\n",
+        "explanation": "The subarrays of size 3 and their maximums are calculated as described above."
+      },
+      {
+        "input": "5\n9 11 8 5 6\n2\n",
+        "output": "11 11 8 6\n",
+        "explanation": "The subarrays of size 2 and their maximums are: [9, 11] -> 11, [11, 8] -> 11, [8, 5] -> 8, [5, 6] -> 6."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "1\n5\n1\n",
+        "expectedOutput": "5\n",
+        "explanation": "Only one element, single window."
+      },
+      {
+        "id": 2,
+        "input": "10\n10 9 8 7 6 5 4 3 2 1\n5\n",
+        "expectedOutput": "10 9 8 7 6 5\n"
+      },
+      {
+        "id": 3,
+        "input": "7\n4 2 12 11 -1 0 3\n4\n",
+        "expectedOutput": "12 12 12 11\n"
+      },
+      {
+        "id": 4,
+        "input": "10\n10 -3 -2 7 3 5 6 7 8 9\n3\n",
+        "expectedOutput": "10 7 7 7 6 7 8 9\n"
+      },
+      {
+        "id": 5,
+        "input": "10\n99 1 2 98 97 96 3 2 1 100\n6\n",
+        "expectedOutput": "99 98 98 98 97\n"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var maxSlidingWindow = function(nums, k) {\n    // Write your code here\n};",
+      "python3": "class Solution:\n    def maxSlidingWindow(self, nums, k):\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _d = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst _n = parseInt(_d[0]);\nconst _nums = _d[1].split(' ').map(Number);\nconst _k = parseInt(_d[2]);\nconst _res = maxSlidingWindow(_nums, _k);\nconsole.log(_res.join(' '));",
+      "python3": "import sys\n\n\ndef _main():\n    input = sys.stdin.read().strip().split('\\n')\n    n = int(input[0])\n    nums = list(map(int, input[1].split()))\n    k = int(input[2])\n    res = Solution().maxSlidingWindow(nums, k)\n    print(' '.join(map(str, res)))\n\n\n_main()\n"
+    },
+    "referenceSolutions": {
+      "javascript": "var maxSlidingWindow = function(nums, k) {\n    const deque = [];\n    const result = [];\n    for (let i = 0; i < nums.length; i++) {\n        while (deque.length && deque[0] < i - k + 1) {\n            deque.shift();\n        }\n        while (deque.length && nums[deque[deque.length - 1]] < nums[i]) {\n            deque.pop();\n        }\n        deque.push(i);\n        if (i >= k - 1) {\n            result.push(nums[deque[0]]);\n        }\n    }\n    return result;\n};",
+      "python3": "class Solution:\n    def maxSlidingWindow(self, nums, k):\n        from collections import deque\n        deq = deque()\n        result = []\n        for i in range(len(nums)):\n            if deq and deq[0] < i - k + 1:\n                deq.popleft()\n            while deq and nums[deq[-1]] < nums[i]:\n                deq.pop()\n            deq.append(i)\n            if i >= k - 1:\n                result.append(nums[deq[0]])\n        return result;"
+    },
+    "tagSlugs": [
+      "array",
+      "sliding-window",
+      "two-pointers"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 76,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 77,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\nsliding window maximum\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 6907,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1167,
+          "completion_tokens": 1216,
+          "total_tokens": 2383,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Sliding Window Maximum\",\"description\":\"Given an array of integers `nums` and an integer `k`, find the maximum element in every contiguous subarray of size `k`. You need to return an array of these maximum values in the order of their appearance in the array.\\n\\n**Example:**\\n\\n```\\nInput: nums = [1,3,-1,-3,5,3,6,7], k = 3\\nOutput: [3,3,5,5,6,7]\\n```\\n\\n**Explanation:**\\n- The first window is [1, 3, -1] with max 3.\\n- The second window is [3, -1, -3] with max 3.\\n- The third window is [-1, -3, 5] with max 5.\\n- The fourth window is [-3, 5, 3] with max 5.\\n- The fifth window is [5, 3, 6] with max 6.\\n- The sixth window is [3, 6, 7] with max 7.\\n\\n**Constraints:**\\n\\n- `1 <= k <= nums.length <= 10^5`\\n- `-10^4 <= nums[i] <= 10^4`\",\"difficulty\":\"Hard\",\"sampleTestCases\":[{\"input\":\"8\\n1 3 -1 -3 5 3 6 7\\n3\\n\",\"output\":\"3 3 5 5 6 7\\n\",\"explanation\":\"The subarrays of size 3 and their maximums are calculated as described above.\"},{\"input\":\"5\\n9 11 8 5 6\\n2\\n\",\"output\":\"11 11 8 6\\n\",\"explanation\":\"The subarrays of size 2 and their maximums are: [9, 11] -> 11, [11, 8] -> 11, [8, 5] -> 8, [5, 6] -> 6.\"}],\"testCases\":[{\"id\":1,\"input\":\"1\\n5\\n1\\n\",\"expectedOutput\":\"5\\n\",\"explanation\":\"Only one element, single window.\"},{\"id\":2,\"input\":\"10\\n10 9 8 7 6 5 4 3 2 1\\n5\\n\",\"expectedOutput\":\"10 9 8 7 6 5\\n\",\"explanation\":null},{\"id\":3,\"input\":\"7\\n4 2 12 11 -1 0 3\\n4\\n\",\"expectedOutput\":\"12 12 12 11\\n\",\"explanation\":null},{\"id\":4,\"input\":\"10\\n10 -3 -2 7 3 5 6 7 8 9\\n3\\n\",\"expectedOutput\":\"10 7 7 7 6 7 8 9\\n\",\"explanation\":null},{\"id\":5,\"input\":\"10\\n99 1 2 98 97 96 3 2 1 100\\n6\\n\",\"expectedOutput\":\"99 98 98 98 97\\n\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"var maxSlidingWindow = function(nums, k) {\\n    // Write your code here\\n};\",\"python3\":\"class Solution:\\n    def maxSlidingWindow(self, nums, k):\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _d = require('fs').readFileSync(0, 'utf8').trim().split('\\\\n');\\nconst _n = parseInt(_d[0]);\\nconst _nums = _d[1].split(' ').map(Number);\\nconst _k = parseInt(_d[2]);\\nconst _res = maxSlidingWindow(_nums, _k);\\nconsole.log(_res.join(' '));\",\"python3\":\"import sys\\n\\n\\ndef _main():\\n    input = sys.stdin.read().strip().split('\\\\n')\\n    n = int(input[0])\\n    nums = list(map(int, input[1].split()))\\n    k = int(input[2])\\n    res = Solution().maxSlidingWindow(nums, k)\\n    print(' '.join(map(str, res)))\\n\\n\\n_main()\\n\"},\"referenceSolutions\":{\"javascript\":\"var maxSlidingWindow = function(nums, k) {\\n    const deque = [];\\n    const result = [];\\n    for (let i = 0; i < nums.length; i++) {\\n        while (deque.length && deque[0] < i - k + 1) {\\n            deque.shift();\\n        }\\n        while (deque.length && nums[deque[deque.length - 1]] < nums[i]) {\\n            deque.pop();\\n        }\\n        deque.push(i);\\n        if (i >= k - 1) {\\n            result.push(nums[deque[0]]);\\n        }\\n    }\\n    return result;\\n};\",\"python3\":\"class Solution:\\n    def maxSlidingWindow(self, nums, k):\\n        from collections import deque\\n        deq = deque()\\n        result = []\\n        for i in range(len(nums)):\\n            if deq and deq[0] < i - k + 1:\\n                deq.popleft()\\n            while deq and nums[deq[-1]] < nums[i]:\\n                deq.pop()\\n            deq.append(i)\\n            if i >= k - 1:\\n                result.append(nums[deq[0]])\\n        return result;\"},\"tagSlugs\":[\"array\",\"sliding-window\",\"two-pointers\"]}"
+      }
+    }
+  ]
+}

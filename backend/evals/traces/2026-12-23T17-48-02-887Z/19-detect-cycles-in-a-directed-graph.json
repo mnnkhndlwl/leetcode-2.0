@@ -1,0 +1,154 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "detect cycles in a directed graph",
+  "startedAt": "2026-12-23T17:50:49.456Z",
+  "durationMs": 8032,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Cycle Detection in a Directed Graph",
+    "description": "Given a directed graph represented as a list of edges, determine if the graph contains a cycle. The graph consists of `n` nodes numbered from `0` to `n-1`. An edge is represented by a pair `(u, v)` indicating a directed edge from node `u` to node `v`. Your task is to write a function that returns `true` if there is a cycle in the graph and `false` if there is not.",
+    "difficulty": "Medium",
+    "sampleTestCases": [
+      {
+        "input": "4\n4\n0 1\n1 2\n2 3\n3 1\n",
+        "output": "true",
+        "explanation": "The graph contains a cycle: 1 -> 2 -> 3 -> 1."
+      },
+      {
+        "input": "3\n3\n0 1\n1 2\n2 0\n",
+        "output": "true",
+        "explanation": "The graph contains a cycle: 0 -> 1 -> 2 -> 0."
+      },
+      {
+        "input": "4\n3\n0 1\n0 2\n0 3\n",
+        "output": "false",
+        "explanation": "The graph does not contain any cycle."
+      },
+      {
+        "input": "2\n1\n0 1\n",
+        "output": "false",
+        "explanation": "The graph with only a single edge does not contain any cycle."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "6\n6\n0 1\n1 2\n2 0\n3 4\n4 5\n5 3\n",
+        "expectedOutput": "true",
+        "explanation": "The graph contains two separate cycles: 0 -> 1 -> 2 -> 0 and 3 -> 4 -> 5 -> 3."
+      },
+      {
+        "id": 2,
+        "input": "5\n5\n0 1\n1 2\n2 3\n3 4\n4 0\n",
+        "expectedOutput": "true",
+        "explanation": "The entire graph makes a single cycle: 0 -> 1 -> 2 -> 3 -> 4 -> 0."
+      },
+      {
+        "id": 3,
+        "input": "4\n4\n0 1\n1 2\n2 3\n3 0\n",
+        "expectedOutput": "true",
+        "explanation": "The graph contains a cycle: 0 -> 1 -> 2 -> 3 -> 0."
+      },
+      {
+        "id": 4,
+        "input": "3\n2\n0 1\n1 2\n",
+        "expectedOutput": "false",
+        "explanation": "The graph does not contain any cycle."
+      },
+      {
+        "id": 5,
+        "input": "7\n8\n0 1\n1 2\n2 0\n3 4\n4 5\n5 6\n6 3\n0 5\n",
+        "expectedOutput": "true",
+        "explanation": "There are two cycles, one is 0 -> 1 -> 2 -> 0 and another is 3 -> 4 -> 5 -> 6 -> 3."
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "function containsCycle(n, edges) {\n    // Write your code here\n}\n",
+      "python3": "class Solution:\n    def containsCycle(self, n, edges):\n        # Write your code here\n        pass\n"
+    },
+    "driverCode": {
+      "javascript": "const input = require('fs').readFileSync(0, 'utf8').split('\\n').filter(Boolean);\nconst n = parseInt(input[0]);\nconst edgeCount = parseInt(input[1]);\nconst edges = [];\nfor (let i = 0; i < edgeCount; i++) {\n    const [u, v] = input[2 + i].split(' ').map(Number);\n    edges.push([u, v]);\n}\n\nconst res = containsCycle(n, edges);\nconsole.log(res ? 'true' : 'false');\n",
+      "python3": "import sys\n\ndef _main():\n    input = sys.stdin.read().strip().split('\\n')\n    n = int(input[0])\n    edgeCount = int(input[1])\n    edges = []\n    for line in input[2:2 + edgeCount]:\n        u, v = map(int, line.split())\n        edges.append((u, v))\n\n    res = Solution().containsCycle(n, edges)\n    print('true' if res else 'false')\n\n_main()\n"
+    },
+    "referenceSolutions": {
+      "javascript": "function containsCycle(n, edges) {\n    const graph = Array.from({ length: n }, () => []);\n    for (const [u, v] of edges) {\n        graph[u].push(v);\n    }\n\n    const visited = new Array(n).fill(false);\n    const recStack = new Array(n).fill(false);\n\n    const dfs = (node) => {\n        if (!visited[node]) {\n            visited[node] = true;\n            recStack[node] = true;\n\n            for (const neighbor of graph[node]) {\n                if (!visited[neighbor] && dfs(neighbor)) {\n                    return true;\n                } else if (recStack[neighbor]) {\n                    return true;\n                }\n            }\n        }\n        recStack[node] = false;\n        return false;\n    };\n\n    for (let i = 0; i < n; i++) {\n        if (dfs(i)) {\n            return true;\n        }\n    }\n    return false;\n}\n",
+      "python3": "class Solution:\n    def containsCycle(self, n, edges):\n        from collections import defaultdict\n\n        graph = defaultdict(list)\n        for u, v in edges:\n            graph[u].append(v)\n\n        visited = [False] * n\n        recStack = [False] * n\n\n        def dfs(node):\n            if not visited[node]:\n                visited[node] = True\n                recStack[node] = True\n\n                for neighbor in graph[node]:\n                    if not visited[neighbor] and dfs(neighbor):\n                        return True\n                    elif recStack[neighbor]:\n                        return True\n\n            recStack[node] = False\n            return False\n\n        for i in range(n):\n            if dfs(i):\n                return True\n        return False\n"
+    },
+    "tagSlugs": [
+      "recursion",
+      "hash-table"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 91,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 92,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\ndetect cycles in a directed graph\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 8032,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1169,
+          "completion_tokens": 1347,
+          "total_tokens": 2516,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Cycle Detection in a Directed Graph\",\"description\":\"Given a directed graph represented as a list of edges, determine if the graph contains a cycle. The graph consists of `n` nodes numbered from `0` to `n-1`. An edge is represented by a pair `(u, v)` indicating a directed edge from node `u` to node `v`. Your task is to write a function that returns `true` if there is a cycle in the graph and `false` if there is not.\",\"difficulty\":\"Medium\",\"sampleTestCases\":[{\"input\":\"4\\n4\\n0 1\\n1 2\\n2 3\\n3 1\\n\",\"output\":\"true\",\"explanation\":\"The graph contains a cycle: 1 -> 2 -> 3 -> 1.\"},{\"input\":\"3\\n3\\n0 1\\n1 2\\n2 0\\n\",\"output\":\"true\",\"explanation\":\"The graph contains a cycle: 0 -> 1 -> 2 -> 0.\"},{\"input\":\"4\\n3\\n0 1\\n0 2\\n0 3\\n\",\"output\":\"false\",\"explanation\":\"The graph does not contain any cycle.\"},{\"input\":\"2\\n1\\n0 1\\n\",\"output\":\"false\",\"explanation\":\"The graph with only a single edge does not contain any cycle.\"}],\"testCases\":[{\"id\":1,\"input\":\"6\\n6\\n0 1\\n1 2\\n2 0\\n3 4\\n4 5\\n5 3\\n\",\"expectedOutput\":\"true\",\"explanation\":\"The graph contains two separate cycles: 0 -> 1 -> 2 -> 0 and 3 -> 4 -> 5 -> 3.\"},{\"id\":2,\"input\":\"5\\n5\\n0 1\\n1 2\\n2 3\\n3 4\\n4 0\\n\",\"expectedOutput\":\"true\",\"explanation\":\"The entire graph makes a single cycle: 0 -> 1 -> 2 -> 3 -> 4 -> 0.\"},{\"id\":3,\"input\":\"4\\n4\\n0 1\\n1 2\\n2 3\\n3 0\\n\",\"expectedOutput\":\"true\",\"explanation\":\"The graph contains a cycle: 0 -> 1 -> 2 -> 3 -> 0.\"},{\"id\":4,\"input\":\"3\\n2\\n0 1\\n1 2\\n\",\"expectedOutput\":\"false\",\"explanation\":\"The graph does not contain any cycle.\"},{\"id\":5,\"input\":\"7\\n8\\n0 1\\n1 2\\n2 0\\n3 4\\n4 5\\n5 6\\n6 3\\n0 5\\n\",\"expectedOutput\":\"true\",\"explanation\":\"There are two cycles, one is 0 -> 1 -> 2 -> 0 and another is 3 -> 4 -> 5 -> 6 -> 3.\"}],\"codeTemplates\":{\"javascript\":\"function containsCycle(n, edges) {\\n    // Write your code here\\n}\\n\",\"python3\":\"class Solution:\\n    def containsCycle(self, n, edges):\\n        # Write your code here\\n        pass\\n\"},\"driverCode\":{\"javascript\":\"const input = require('fs').readFileSync(0, 'utf8').split('\\\\n').filter(Boolean);\\nconst n = parseInt(input[0]);\\nconst edgeCount = parseInt(input[1]);\\nconst edges = [];\\nfor (let i = 0; i < edgeCount; i++) {\\n    const [u, v] = input[2 + i].split(' ').map(Number);\\n    edges.push([u, v]);\\n}\\n\\nconst res = containsCycle(n, edges);\\nconsole.log(res ? 'true' : 'false');\\n\",\"python3\":\"import sys\\n\\ndef _main():\\n    input = sys.stdin.read().strip().split('\\\\n')\\n    n = int(input[0])\\n    edgeCount = int(input[1])\\n    edges = []\\n    for line in input[2:2 + edgeCount]:\\n        u, v = map(int, line.split())\\n        edges.append((u, v))\\n\\n    res = Solution().containsCycle(n, edges)\\n    print('true' if res else 'false')\\n\\n_main()\\n\"},\"referenceSolutions\":{\"javascript\":\"function containsCycle(n, edges) {\\n    const graph = Array.from({ length: n }, () => []);\\n    for (const [u, v] of edges) {\\n        graph[u].push(v);\\n    }\\n\\n    const visited = new Array(n).fill(false);\\n    const recStack = new Array(n).fill(false);\\n\\n    const dfs = (node) => {\\n        if (!visited[node]) {\\n            visited[node] = true;\\n            recStack[node] = true;\\n\\n            for (const neighbor of graph[node]) {\\n                if (!visited[neighbor] && dfs(neighbor)) {\\n                    return true;\\n                } else if (recStack[neighbor]) {\\n                    return true;\\n                }\\n            }\\n        }\\n        recStack[node] = false;\\n        return false;\\n    };\\n\\n    for (let i = 0; i < n; i++) {\\n        if (dfs(i)) {\\n            return true;\\n        }\\n    }\\n    return false;\\n}\\n\",\"python3\":\"class Solution:\\n    def containsCycle(self, n, edges):\\n        from collections import defaultdict\\n\\n        graph = defaultdict(list)\\n        for u, v in edges:\\n            graph[u].append(v)\\n\\n        visited = [False] * n\\n        recStack = [False] * n\\n\\n        def dfs(node):\\n            if not visited[node]:\\n                visited[node] = True\\n                recStack[node] = True\\n\\n                for neighbor in graph[node]:\\n                    if not visited[neighbor] and dfs(neighbor):\\n                        return True\\n                    elif recStack[neighbor]:\\n                        return True\\n\\n            recStack[node] = False\\n            return False\\n\\n        for i in range(n):\\n            if dfs(i):\\n                return True\\n        return False\\n\"},\"tagSlugs\":[\"recursion\",\"hash-table\"]}"
+      }
+    }
+  ]
+}

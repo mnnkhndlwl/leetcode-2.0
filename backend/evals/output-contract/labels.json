@@ -1,0 +1,12 @@
+[
+  {
+    "file": "traces/2026-12-23T17-48-02-887Z/14-create-a-sorting-problem-where-the-output-must-be-.json",
+    "label": "FAIL",
+    "why": "Driver reads .asc and .desc, but no solver-visible part names those keys."
+  },
+  {
+    "file": "output-contract/synthetic/14-repaired.json",
+    "label": "PASS",
+    "why": "Synthetic: same draft with the return value stated."
+  }
+]

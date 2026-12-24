@@ -1,0 +1,150 @@
+{
+  "runId": "2026-12-23T17-45-55-993Z",
+  "topic": "two pointers",
+  "startedAt": "2026-12-23T17:45:55.994Z",
+  "durationMs": 9672,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Shortest Subarray with Sum at Least K",
+    "description": "Given an array of integers `nums` and an integer `k`, return the minimal length of a contiguous subarray of which the sum is at least `k`. If there is no such subarray, return `-1`.",
+    "difficulty": "Hard",
+    "sampleTestCases": [
+      {
+        "input": "5\n2 -1 2 1 4\n5\n",
+        "output": "2",
+        "explanation": "The subarray [2, 4] or [-1, 2, 1, 4] have sums >= 5. The length of the shortest subarray is 2."
+      },
+      {
+        "input": "4\n1 2 3 4\n11\n",
+        "output": "3",
+        "explanation": "The subarray [2, 3, 4] sums to 9, which is more than or equal to 7. The length of this subarray is 3."
+      },
+      {
+        "input": "3\n1 1 1\n5\n",
+        "output": "-1",
+        "explanation": "There is no subarray with sum >= 5."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "7\n2 1 -1 2 3 2 1\n6\n",
+        "expectedOutput": "3",
+        "explanation": "Subarray [3, 2, 1] sums to 6."
+      },
+      {
+        "id": 2,
+        "input": "6\n-1 -1 5 -2 -3 -4\n5\n",
+        "expectedOutput": "1",
+        "explanation": "Subarray [5] sums to 5."
+      },
+      {
+        "id": 3,
+        "input": "4\n1 10 5 2\n15\n",
+        "expectedOutput": "2",
+        "explanation": "Subarray [10, 5] sums to 15."
+      },
+      {
+        "id": 4,
+        "input": "3\n1 2 -1\n7\n",
+        "expectedOutput": "-1",
+        "explanation": "No such subarray exists."
+      },
+      {
+        "id": 5,
+        "input": "1\n5\n5\n",
+        "expectedOutput": "1",
+        "explanation": "The single-element array itself has a sum of 5."
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "var shortestSubarrayWithSumAtLeastK = function(nums, k) {\n    // Write your code here\n};",
+      "python3": "class Solution:\n    def shortestSubarrayWithSumAtLeastK(self, nums, k):\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _k = _d[1 + _n];\nconst _res = shortestSubarrayWithSumAtLeastK(_nums, _k);\nconsole.log(_res);",
+      "python3": "import sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    k = int(data[1 + n])\n    res = Solution().shortestSubarrayWithSumAtLeastK(nums, k)\n    print(res)\n\n_main()"
+    },
+    "referenceSolutions": {
+      "javascript": "var shortestSubarrayWithSumAtLeastK = function(nums, k) {\n    let n = nums.length;\n    let sum = new Array(n + 1).fill(0);\n    for (let i = 0; i < n; ++i) {\n        sum[i + 1] = sum[i] + nums[i];\n    }\n    let result = n + 1;\n    let deque = [];\n    for (let i = 0; i <= n; ++i) {\n        while (deque.length > 0 && sum[i] - sum[deque[0]] >= k) {\n            result = Math.min(result, i - deque.shift());\n        }\n        while (deque.length > 0 && sum[i] <= sum[deque[deque.length - 1]]) {\n            deque.pop();\n        }\n        deque.push(i);\n    }\n    return result <= n ? result : -1;\n};",
+      "python3": "class Solution:\n    def shortestSubarrayWithSumAtLeastK(self, nums, k):\n        from collections import deque\n        n = len(nums)\n        prefix_sum = [0] * (n + 1)\n        for i in range(n):\n            prefix_sum[i + 1] = prefix_sum[i] + nums[i]\n        result = n + 1\n        dq = deque()\n        for i in range(n + 1):\n            while dq and prefix_sum[i] - prefix_sum[dq[0]] >= k:\n                result = min(result, i - dq.popleft())\n            while dq and prefix_sum[i] <= prefix_sum[dq[-1]]:\n                dq.pop()\n            dq.append(i)\n        return result if result <= n else -1"
+    },
+    "tagSlugs": [
+      "array",
+      "two-pointers",
+      "sliding-window"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 1166,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 1169,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\ntwo pointers\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 9672,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1165,
+          "completion_tokens": 1111,
+          "total_tokens": 2276,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Shortest Subarray with Sum at Least K\",\"description\":\"Given an array of integers `nums` and an integer `k`, return the minimal length of a contiguous subarray of which the sum is at least `k`. If there is no such subarray, return `-1`.\",\"difficulty\":\"Hard\",\"sampleTestCases\":[{\"input\":\"5\\n2 -1 2 1 4\\n5\\n\",\"output\":\"2\",\"explanation\":\"The subarray [2, 4] or [-1, 2, 1, 4] have sums >= 5. The length of the shortest subarray is 2.\"},{\"input\":\"4\\n1 2 3 4\\n11\\n\",\"output\":\"3\",\"explanation\":\"The subarray [2, 3, 4] sums to 9, which is more than or equal to 7. The length of this subarray is 3.\"},{\"input\":\"3\\n1 1 1\\n5\\n\",\"output\":\"-1\",\"explanation\":\"There is no subarray with sum >= 5.\"}],\"testCases\":[{\"id\":1,\"input\":\"7\\n2 1 -1 2 3 2 1\\n6\\n\",\"expectedOutput\":\"3\",\"explanation\":\"Subarray [3, 2, 1] sums to 6.\"},{\"id\":2,\"input\":\"6\\n-1 -1 5 -2 -3 -4\\n5\\n\",\"expectedOutput\":\"1\",\"explanation\":\"Subarray [5] sums to 5.\"},{\"id\":3,\"input\":\"4\\n1 10 5 2\\n15\\n\",\"expectedOutput\":\"2\",\"explanation\":\"Subarray [10, 5] sums to 15.\"},{\"id\":4,\"input\":\"3\\n1 2 -1\\n7\\n\",\"expectedOutput\":\"-1\",\"explanation\":\"No such subarray exists.\"},{\"id\":5,\"input\":\"1\\n5\\n5\\n\",\"expectedOutput\":\"1\",\"explanation\":\"The single-element array itself has a sum of 5.\"}],\"codeTemplates\":{\"javascript\":\"var shortestSubarrayWithSumAtLeastK = function(nums, k) {\\n    // Write your code here\\n};\",\"python3\":\"class Solution:\\n    def shortestSubarrayWithSumAtLeastK(self, nums, k):\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const _d = require('fs').readFileSync(0, 'utf8').split(/\\\\s+/).filter(Boolean).map(Number);\\nconst _n = _d[0];\\nconst _nums = _d.slice(1, 1 + _n);\\nconst _k = _d[1 + _n];\\nconst _res = shortestSubarrayWithSumAtLeastK(_nums, _k);\\nconsole.log(_res);\",\"python3\":\"import sys\\n\\ndef _main():\\n    data = sys.stdin.read().split()\\n    n = int(data[0])\\n    nums = [int(x) for x in data[1:1 + n]]\\n    k = int(data[1 + n])\\n    res = Solution().shortestSubarrayWithSumAtLeastK(nums, k)\\n    print(res)\\n\\n_main()\"},\"referenceSolutions\":{\"javascript\":\"var shortestSubarrayWithSumAtLeastK = function(nums, k) {\\n    let n = nums.length;\\n    let sum = new Array(n + 1).fill(0);\\n    for (let i = 0; i < n; ++i) {\\n        sum[i + 1] = sum[i] + nums[i];\\n    }\\n    let result = n + 1;\\n    let deque = [];\\n    for (let i = 0; i <= n; ++i) {\\n        while (deque.length > 0 && sum[i] - sum[deque[0]] >= k) {\\n            result = Math.min(result, i - deque.shift());\\n        }\\n        while (deque.length > 0 && sum[i] <= sum[deque[deque.length - 1]]) {\\n            deque.pop();\\n        }\\n        deque.push(i);\\n    }\\n    return result <= n ? result : -1;\\n};\",\"python3\":\"class Solution:\\n    def shortestSubarrayWithSumAtLeastK(self, nums, k):\\n        from collections import deque\\n        n = len(nums)\\n        prefix_sum = [0] * (n + 1)\\n        for i in range(n):\\n            prefix_sum[i + 1] = prefix_sum[i] + nums[i]\\n        result = n + 1\\n        dq = deque()\\n        for i in range(n + 1):\\n            while dq and prefix_sum[i] - prefix_sum[dq[0]] >= k:\\n                result = min(result, i - dq.popleft())\\n            while dq and prefix_sum[i] <= prefix_sum[dq[-1]]:\\n                dq.pop()\\n            dq.append(i)\\n        return result if result <= n else -1\"},\"tagSlugs\":[\"array\",\"two-pointers\",\"sliding-window\"]}"
+      }
+    }
+  ]
+}

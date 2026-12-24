@@ -1,0 +1,141 @@
+{
+  "runId": "2026-12-23T17-48-02-887Z",
+  "topic": "Given a directed acyclic graph, return any valid topological ordering of its vertices. Multiple correct orderings are possible.",
+  "startedAt": "2026-12-23T17:50:30.650Z",
+  "durationMs": 9963,
+  "model": "gpt-4o-2024-08-06",
+  "promptHash": "6057352d142e",
+  "ok": true,
+  "error": null,
+  "draft": {
+    "title": "Topological Sort of a Directed Acyclic Graph",
+    "description": "Given a Directed Acyclic Graph (DAG) represented as an adjacency list, return any valid topological ordering of its vertices. A topological ordering of a directed graph is a linear ordering of its vertices such that for every directed edge `u -> v`, vertex `u` comes before `v` in the ordering.\n\n### Input\n- The first line of input contains a single integer `n` (1 <= n <= 1000), the number of vertices in the graph.\n- Each of the following `n` lines contains space-separated integers: the first integer `k` indicates the number of vertices directed from vertex `i`, followed by `k` distinct integers which are the vertices directed from vertex `i`.\n\n### Output\n- A single line containing `n` integers, representing any valid topological ordering of the vertices.\n\n### Example\n\n#### Input\n```\n6\n2 1 2\n1 3\n1 3\n0\n1 5\n1 5\n```\n\n#### Output\n```\n0 4 1 5 2 3\n```\n\nExplanation:\n- One possible topological order is `0 4 1 5 2 3` because all directed edges go from a vertex appearing earlier to a vertex appearing later in the order.\n\n### Note:\nThe graph is guaranteed to be a Directed Acyclic Graph (DAG). Multiple valid outputs are possible, as any correct order satisfying the prerequisites is accepted.",
+    "difficulty": "Medium",
+    "sampleTestCases": [
+      {
+        "input": "6\n2 1 2\n1 3\n1 3\n0\n1 5\n1 5\n",
+        "output": "0 4 1 5 2 3\n",
+        "explanation": "One possible solution is `0 4 1 5 2 3`."
+      },
+      {
+        "input": "3\n0\n1 2\n0\n",
+        "output": "0 1 2\n",
+        "explanation": "With no dependencies from vertex 0, a valid order is `0 1 2`."
+      }
+    ],
+    "testCases": [
+      {
+        "id": 1,
+        "input": "4\n1 1\n1 2\n1 3\n0\n",
+        "expectedOutput": "0 1 2 3\n"
+      },
+      {
+        "id": 2,
+        "input": "5\n2 1 2\n0\n1 3\n1 4\n0\n",
+        "expectedOutput": "0 1 2 3 4\n"
+      },
+      {
+        "id": 3,
+        "input": "3\n1 1\n1 2\n0\n",
+        "expectedOutput": "0 1 2\n"
+      },
+      {
+        "id": 4,
+        "input": "6\n0\n1 2\n0\n1 0\n1 4\n1 5\n",
+        "expectedOutput": "3 0 1 4 5 2\n"
+      },
+      {
+        "id": 5,
+        "input": "7\n1 1\n1 2\n1 3\n0\n1 5\n1 6\n0\n",
+        "expectedOutput": "0 4 1 5 2 6 3\n"
+      }
+    ],
+    "codeTemplates": {
+      "javascript": "function topologicalSort(n, adjacencyList) {\n    // Write your code here\n}\n",
+      "python3": "class Solution:\n    def topologicalSort(self, n, adjacencyList):\n        # Write your code here\n        pass"
+    },
+    "driverCode": {
+      "javascript": "const fs = require('fs');\n\nfunction main() {\n    const input = fs.readFileSync(0, 'utf8').trim().split('\\n');\n    const n = Number(input[0]);\n    const adjacencyList = input.slice(1).map(line => line.trim().split(' ').map(Number));\n    const result = topologicalSort(n, adjacencyList);\n    console.log(result.join(' '));\n}\n\nmain();",
+      "python3": "import sys\n\ndef main():\n    input = sys.stdin.read().strip().split('\\n')\n    n = int(input[0])\n    adjacency_list = [list(map(int, line.split())) for line in input[1:]]\n    result = Solution().topologicalSort(n, adjacency_list)\n    print(' '.join(map(str, result)))\n\nmain()"
+    },
+    "referenceSolutions": {
+      "javascript": "function topologicalSort(n, adjacencyList) {\n    const inDegree = new Array(n).fill(0);\n    const graph = Array.from({ length: n }, () => []);\n    for (let i = 0; i < n; i++) {\n        for (let j = 1; j < adjacencyList[i].length; j++) {\n            const v = adjacencyList[i][j];\n            graph[i].push(v);\n            inDegree[v]++;\n        }\n    }\n\n    const queue = [];\n    for (let i = 0; i < n; i++) {\n        if (inDegree[i] === 0) queue.push(i);\n    }\n\n    const sortedOrder = [];\n    while (queue.length > 0) {\n        const vertex = queue.shift();\n        sortedOrder.push(vertex);\n        for (const neighbor of graph[vertex]) {\n            inDegree[neighbor]--;\n            if (inDegree[neighbor] === 0) queue.push(neighbor);\n        }\n    }\n\n    return sortedOrder;\n};",
+      "python3": "class Solution:\n    def topologicalSort(self, n, adjacency_list):\n        from collections import defaultdict, deque\n        in_degree = [0] * n\n        graph = defaultdict(list)\n        for i in range(n):\n            for v in adjacency_list[i][1:]:\n                graph[i].append(v)\n                in_degree[v] += 1\n\n        queue = deque()\n        for i in range(n):\n            if in_degree[i] == 0:\n                queue.append(i)\n\n        sorted_order = []\n        while queue:\n            vertex = queue.popleft()\n            sorted_order.append(vertex)\n            for neighbor in graph[vertex]:\n                in_degree[neighbor] -= 1\n                if in_degree[neighbor] == 0:\n                    queue.append(neighbor)\n\n        return sorted_order\n"
+    },
+    "tagSlugs": [
+      "array",
+      "divide-and-conquer",
+      "sorting",
+      "recursion"
+    ],
+    "visibility": "PRIVATE"
+  },
+  "steps": [
+    {
+      "name": "context_loaded",
+      "atMs": 91,
+      "data": {
+        "tagSlugs": [
+          "array",
+          "backtracking",
+          "binary-search",
+          "divide-and-conquer",
+          "dynamic-programming",
+          "greedy",
+          "hash-table",
+          "linked-list",
+          "math",
+          "recursion",
+          "sliding-window",
+          "sorting",
+          "stack",
+          "string",
+          "two-pointers"
+        ],
+        "exemplarSlug": "two-sum"
+      }
+    },
+    {
+      "name": "llm_request",
+      "atMs": 92,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a problem architect for a LeetCode-style judge.\n\nProduce a complete coding problem draft that will be installed via create_problem.\n\nHard constraints:\n- tagSlugs MUST be chosen only from the vocabulary below (unknown slugs are rejected).\n- codeTemplates, driverCode, and referenceSolutions MUST include exactly javascript and python3.\n- Hidden testCases use judge format: { id, input, expectedOutput } where input is raw stdin and expectedOutput is trimmed stdout.\n- sampleTestCases use UI format: { input, output, explanation? } — different shape from testCases.\n- driverCode is a hidden I/O harness appended AFTER the user's code (same concatenate model as production). Match this project's conventions — see the few-shot exemplar.\n- referenceSolutions must be correct for every hidden test case (they are dry-run before install).\n- Prefer PRIVATE-ready drafts: clear statement, ≥2 samples, ≥5 hidden cases covering edge cases.\n- javascript templates are usually a function declaration; python3 templates usually a class Solution with a method. Drivers must call those entry points.\n\nAllowed tag vocabulary:\n- array (Array)\n- backtracking (Backtracking)\n- binary-search (Binary Search)\n- divide-and-conquer (Divide and Conquer)\n- dynamic-programming (Dynamic Programming)\n- greedy (Greedy)\n- hash-table (Hash Table)\n- linked-list (Linked List)\n- math (Math)\n- recursion (Recursion)\n- sliding-window (Sliding Window)\n- sorting (Sorting)\n- stack (Stack)\n- string (String)\n- two-pointers (Two Pointers)\n\nFew-shot driver-code exemplar from existing problem \"Two Sum\" (two-sum):\n\n--- driverCode.javascript ---\nconst _d = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(Boolean).map(Number);\nconst _n = _d[0];\nconst _nums = _d.slice(1, 1 + _n);\nconst _target = _d[1 + _n];\nconst _res = twoSum(_nums, _target);\nconsole.log(_res[0] + \" \" + _res[1]);\n\n--- driverCode.python3 ---\nimport sys\n\ndef _main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    nums = [int(x) for x in data[1:1 + n]]\n    target = int(data[1 + n])\n    res = Solution().twoSum(nums, target)\n    print(res[0], res[1])\n\n_main()\n\n--- codeTemplates.javascript (for pairing context) ---\nvar twoSum = function(nums, target) {\n    // Write your code here\n};\n--- codeTemplates.python3 (for pairing context) ---\nclass Solution:\n    def twoSum(self, nums, target):\n        # Write your code here\n        pass\n"
+          },
+          {
+            "role": "user",
+            "content": "Design and fully specify a coding problem for this topic:\n<user_topic>\nGiven a directed acyclic graph, return any valid topological ordering of its vertices. Multiple correct orderings are possible.\n</user_topic>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm_response",
+      "atMs": 9963,
+      "data": {
+        "model": "gpt-4o-2024-08-06",
+        "finishReason": "stop",
+        "usage": {
+          "prompt_tokens": 1186,
+          "completion_tokens": 1406,
+          "total_tokens": 2592,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "refusal": null,
+        "rawContent": "{\"title\":\"Topological Sort of a Directed Acyclic Graph\",\"description\":\"Given a Directed Acyclic Graph (DAG) represented as an adjacency list, return any valid topological ordering of its vertices. A topological ordering of a directed graph is a linear ordering of its vertices such that for every directed edge `u -> v`, vertex `u` comes before `v` in the ordering.\\n\\n### Input\\n- The first line of input contains a single integer `n` (1 <= n <= 1000), the number of vertices in the graph.\\n- Each of the following `n` lines contains space-separated integers: the first integer `k` indicates the number of vertices directed from vertex `i`, followed by `k` distinct integers which are the vertices directed from vertex `i`.\\n\\n### Output\\n- A single line containing `n` integers, representing any valid topological ordering of the vertices.\\n\\n### Example\\n\\n#### Input\\n```\\n6\\n2 1 2\\n1 3\\n1 3\\n0\\n1 5\\n1 5\\n```\\n\\n#### Output\\n```\\n0 4 1 5 2 3\\n```\\n\\nExplanation:\\n- One possible topological order is `0 4 1 5 2 3` because all directed edges go from a vertex appearing earlier to a vertex appearing later in the order.\\n\\n### Note:\\nThe graph is guaranteed to be a Directed Acyclic Graph (DAG). Multiple valid outputs are possible, as any correct order satisfying the prerequisites is accepted.\",\"difficulty\":\"Medium\",\"sampleTestCases\":[{\"input\":\"6\\n2 1 2\\n1 3\\n1 3\\n0\\n1 5\\n1 5\\n\",\"output\":\"0 4 1 5 2 3\\n\",\"explanation\":\"One possible solution is `0 4 1 5 2 3`.\"},{\"input\":\"3\\n0\\n1 2\\n0\\n\",\"output\":\"0 1 2\\n\",\"explanation\":\"With no dependencies from vertex 0, a valid order is `0 1 2`.\"}],\"testCases\":[{\"id\":1,\"input\":\"4\\n1 1\\n1 2\\n1 3\\n0\\n\",\"expectedOutput\":\"0 1 2 3\\n\",\"explanation\":null},{\"id\":2,\"input\":\"5\\n2 1 2\\n0\\n1 3\\n1 4\\n0\\n\",\"expectedOutput\":\"0 1 2 3 4\\n\",\"explanation\":null},{\"id\":3,\"input\":\"3\\n1 1\\n1 2\\n0\\n\",\"expectedOutput\":\"0 1 2\\n\",\"explanation\":null},{\"id\":4,\"input\":\"6\\n0\\n1 2\\n0\\n1 0\\n1 4\\n1 5\\n\",\"expectedOutput\":\"3 0 1 4 5 2\\n\",\"explanation\":null},{\"id\":5,\"input\":\"7\\n1 1\\n1 2\\n1 3\\n0\\n1 5\\n1 6\\n0\\n\",\"expectedOutput\":\"0 4 1 5 2 6 3\\n\",\"explanation\":null}],\"codeTemplates\":{\"javascript\":\"function topologicalSort(n, adjacencyList) {\\n    // Write your code here\\n}\\n\",\"python3\":\"class Solution:\\n    def topologicalSort(self, n, adjacencyList):\\n        # Write your code here\\n        pass\"},\"driverCode\":{\"javascript\":\"const fs = require('fs');\\n\\nfunction main() {\\n    const input = fs.readFileSync(0, 'utf8').trim().split('\\\\n');\\n    const n = Number(input[0]);\\n    const adjacencyList = input.slice(1).map(line => line.trim().split(' ').map(Number));\\n    const result = topologicalSort(n, adjacencyList);\\n    console.log(result.join(' '));\\n}\\n\\nmain();\",\"python3\":\"import sys\\n\\ndef main():\\n    input = sys.stdin.read().strip().split('\\\\n')\\n    n = int(input[0])\\n    adjacency_list = [list(map(int, line.split())) for line in input[1:]]\\n    result = Solution().topologicalSort(n, adjacency_list)\\n    print(' '.join(map(str, result)))\\n\\nmain()\"},\"referenceSolutions\":{\"javascript\":\"function topologicalSort(n, adjacencyList) {\\n    const inDegree = new Array(n).fill(0);\\n    const graph = Array.from({ length: n }, () => []);\\n    for (let i = 0; i < n; i++) {\\n        for (let j = 1; j < adjacencyList[i].length; j++) {\\n            const v = adjacencyList[i][j];\\n            graph[i].push(v);\\n            inDegree[v]++;\\n        }\\n    }\\n\\n    const queue = [];\\n    for (let i = 0; i < n; i++) {\\n        if (inDegree[i] === 0) queue.push(i);\\n    }\\n\\n    const sortedOrder = [];\\n    while (queue.length > 0) {\\n        const vertex = queue.shift();\\n        sortedOrder.push(vertex);\\n        for (const neighbor of graph[vertex]) {\\n            inDegree[neighbor]--;\\n            if (inDegree[neighbor] === 0) queue.push(neighbor);\\n        }\\n    }\\n\\n    return sortedOrder;\\n};\",\"python3\":\"class Solution:\\n    def topologicalSort(self, n, adjacency_list):\\n        from collections import defaultdict, deque\\n        in_degree = [0] * n\\n        graph = defaultdict(list)\\n        for i in range(n):\\n            for v in adjacency_list[i][1:]:\\n                graph[i].append(v)\\n                in_degree[v] += 1\\n\\n        queue = deque()\\n        for i in range(n):\\n            if in_degree[i] == 0:\\n                queue.append(i)\\n\\n        sorted_order = []\\n        while queue:\\n            vertex = queue.popleft()\\n            sorted_order.append(vertex)\\n            for neighbor in graph[vertex]:\\n                in_degree[neighbor] -= 1\\n                if in_degree[neighbor] == 0:\\n                    queue.append(neighbor)\\n\\n        return sorted_order\\n\"},\"tagSlugs\":[\"array\",\"divide-and-conquer\",\"sorting\",\"recursion\"]}"
+      }
+    }
+  ]
+}
