@@ -276,6 +276,163 @@ Users only write a function/class — not a full program. At submit time the bac
 
 ---
 
+## Evaluating the AI problem generator (`backend/evals/`)
+
+The Problem Architect (`backend/ai-lab/agents/problem-architect.js`) uses an LLM to write complete coding problems. These evals measure how often its drafts are good enough to publish, and why they fail.
+
+The order matters: read real outputs first, count the failures, use code to check whatever code can decide, and use an LLM judge only for the rest.
+
+```mermaid
+flowchart LR
+  T[topics.json] --> C[1. Collect traces]
+  C --> R[2. Review by hand]
+  R --> G[3. Group and count failures]
+  G --> K[4. Code check]
+  G --> J[5. LLM judge]
+  J --> M[Compare with human labels]
+```
+
+### Setup
+
+1. Complete the [backend setup](#2-backend-api-backend). The Architect reads tags and an example problem from the seeded database.
+2. Add your OpenAI key to `backend/.env`:
+
+   ```env
+   OPENAI_API_KEY=...
+   # OPENAI_MODEL=gpt-4o-2024-08-06   # optional, this is the default
+   ```
+
+3. Install the Python package that updates the review sheet:
+
+   ```bash
+   python3 -m pip install openpyxl
+   ```
+
+Run all the commands below from `backend/`.
+
+### Step 1: Collect traces
+
+List topics in `evals/topics.json`. Vary the way of asking as well as the algorithm: short phrases, detailed requests, contradictions, messy text, off-topic requests, and problems with several correct answers.
+
+```bash
+node evals/collect-traces.js 1    # first topic only, to check the setup
+node evals/collect-traces.js      # all topics
+```
+
+Each topic is **one paid OpenAI call**. Nothing is inserted into the database. Every run gets its own folder, `evals/traces/<runId>/`, with one JSON file per topic holding:
+
+- the topic, the final draft, and any error (failed runs are saved too)
+- the steps: context loaded, request sent, response received
+- the model, a hash of the system prompt, the duration and the token usage
+
+### Step 2: Review the drafts by hand
+
+Open each trace and add a row to `evals/eval.xlsx` with the trace path, pass or fail, and the **first thing wrong**. Describe what is wrong and where, for example "hidden test 4 expects 7, the correct answer is 8".
+
+> **Pass = I would publish this problem to real users today, without edits.**
+
+Check in this order and stop at the first "no":
+
+1. **Request:** did it make what the topic asked for?
+2. **Description:** can the problem be solved from it alone?
+3. **Samples:** do they match the description and their own explanations?
+4. **Hidden tests:** are two of them right when worked out by hand?
+5. **Fairness:** would every correct answer be accepted?
+
+Drafts often look polished and are still wrong, so do not skim.
+
+### Step 3: Group and count the failures
+
+Give each failure a short type name in the `failure type` column, then merge or split names until there are about 4 to 6. A good type is specific, can be answered yes or no, and describes the defect rather than the topic. Count them and start with the most common.
+
+Results from the first run (21 drafts, `gpt-4o-2024-08-06`): **3 passed review and 18 failed**.
+
+| Failure type | Drafts |
+| --- | --- |
+| Wrong hidden-test output | 7 |
+| Wrong or contradictory sample | 5 |
+| Single-answer judge on multi-answer problem | 2 |
+| Ignored prompt requirement | 2 |
+| Malformed test input | 1 |
+| Underspecified problem contract | 1 |
+
+The final labels and comments for this run were written by Claude, and the failure types were assigned by a person.
+
+### Step 4: Run the code check
+
+This checks whether each draft's JavaScript reference solution passes the draft's own hidden tests.
+
+```bash
+node evals/check-reference.js            # latest run
+node evals/check-reference.js <runId>    # a specific run
+```
+
+It skips traces without a draft, saves results to `evals/results/<runId>.json`, and fills the two `Check:` columns in `eval.xlsx`. Close the sheet first. Only rows whose trace path matches the run are updated.
+
+> **Without Docker, this runs AI-generated code directly on your machine.** Read the code in a new batch before running it.
+
+First run: **7 of 21 passed**. Compared with the review:
+
+| | Check passed | Check failed |
+| --- | --- | --- |
+| **Review passed** | 3 | 0 |
+| **Review failed** | 4 | 14 |
+
+A failure proves that the solution and the tests disagree, not which one is wrong. The 4 misses show why some failures need another check or a judge.
+
+### Step 5: Run the LLM judge
+
+The judge checks **one** failure type, the output contract: can a solver tell what their code must return, without seeing the hidden driver?
+
+1. Choose a draft and decide PASS or FAIL yourself, **before** running the judge.
+2. Add it to `evals/output-contract/labels.json`. Paths are relative to `evals/`:
+
+   ```json
+   {
+     "file": "traces/<runId>/<trace>.json",
+     "label": "FAIL",
+     "why": "Driver reads .asc and .desc, but nothing tells the solver."
+   }
+   ```
+
+3. Run it. Each labelled draft is one paid OpenAI call:
+
+   ```bash
+   node evals/judge-contract.js
+   ```
+
+4. For every `DISAGREE`, read the judge's reason. Then fix the prompt in `evals/output-contract/prompt.md`, or correct the label if it was really wrong. Never change a label just to improve the score.
+
+The script reports two numbers, because overall accuracy hides a judge that always says PASS:
+
+- **Your FAILs the judge caught**
+- **Your PASSes the judge passed**
+
+**Current status:** the judge agrees with both labelled examples, draft 14 and a repaired copy of it. That shows it runs, not that it is accurate. Label at least 10 fails and 10 passes before relying on it, and do not test on drafts used as examples in the prompt. Hand-edited drafts go in `evals/output-contract/synthetic/`.
+
+### After changing the Architect's prompt
+
+1. Collect a new run with the same topics.
+2. Run `check-reference.js` and compare the pass rate with the previous run. The prompt hash in each trace shows which prompt produced it.
+3. Review the new drafts by hand, since a fix can introduce new failure types.
+
+With about 20 drafts, a change of one or two can be chance. Collect more before drawing conclusions.
+
+### Files
+
+| Path in `backend/evals/` | Purpose |
+| --- | --- |
+| `topics.json` | Input topics |
+| `collect-traces.js` | Step 1: generates and saves drafts |
+| `eval.xlsx` | Steps 2 to 4: review, failure types and check results |
+| `check-reference.js` | Step 4: code check |
+| `update_sheet.py` | Writes check results to the sheet (called by the check) |
+| `judge-contract.js` | Step 5: LLM judge |
+| `output-contract/` | Judge prompt, human labels and synthetic drafts |
+| `traces/`, `results/` | Saved drafts and results |
+
+---
+
 ## Troubleshooting
 
 - **Verdict never arrives / stuck on "Judging…":** ensure `judge-worker`, `results-consumer`, and `ws-server` are all running, Redis is reachable, and Docker images are built. Without the full pipeline the submission stays `PENDING`.
